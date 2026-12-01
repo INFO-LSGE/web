@@ -210,7 +210,7 @@ a{text-decoration:none;color:inherit}
 .section-header__desc{font-size:1.05rem;color:var(--text-secondary);max-width:680px;margin:0 auto;line-height:1.7;transition:color .3s}
 
 /* === PORTALES === */
-.portales{padding:0 0 120px;background:var(--bg);transition:background .3s;margin-top:-60px;position:relative;z-index:2}
+.portales{padding:0 0 96px;background:var(--bg);transition:background .3s;margin-top:0;position:relative;z-index:2}
 .portales__grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .portal{display:block;border-radius:18px;overflow:hidden;transition:all .35s cubic-bezier(.4,0,.2,1);position:relative}
 .portal__inner{display:flex;align-items:flex-start;gap:24px;padding:36px 32px}
@@ -230,7 +230,7 @@ a{text-decoration:none;color:inherit}
 .portal:hover .portal__link{border-bottom-color:rgba(255,255,255,.8)}
 .portal--dic:hover .portal__link{border-bottom-color:rgba(15,30,58,.6)}
 @media(max-width:768px){.portales__grid{grid-template-columns:1fr}.portal__inner{flex-direction:column;align-items:center;text-align:center}}
-.mission{padding:120px 0;background:var(--bg);transition:background .3s}
+.mission{padding:88px 0 64px;background:var(--bg);transition:background .3s}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{padding:40px 32px;border-radius:16px;transition:all .3s;border:1px solid transparent}
 .card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow-lg)}
@@ -330,22 +330,34 @@ a{text-decoration:none;color:inherit}
   .impacto__grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:768px){
-  .nav__links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:40px;z-index:999}
+  html,body{overflow-x:hidden}
+  .container{padding:0 18px}
+  .nav__links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:32px;z-index:999}
   .nav__links.active{display:flex}
   .nav__links a{font-size:1.2rem}
   .nav__toggle{display:flex;z-index:1000}
   .nav__toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
   .nav__toggle.active span:nth-child(2){opacity:0}
   .nav__toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
-  .section-header__title{font-size:1.8rem}
+  .mission{padding:64px 0 40px}
+  .portales{padding:0 0 64px}
+  .contacto{padding:64px 0}
+  .section-header__title{font-size:1.75rem}
   .servicios__grid{grid-template-columns:1fr}
   .comunidad__grid{grid-template-columns:1fr}
   .impacto__grid{grid-template-columns:1fr 1fr}
   .lsge__stats{grid-template-columns:1fr}
   .hero__actions{flex-direction:column}
   .btn{width:100%;justify-content:center}
+  .footer{padding:48px 0 28px}
+  .footer__grid{grid-template-columns:1fr;gap:32px;margin-bottom:28px}
+  .footer__bottom{flex-direction:column;text-align:center}
 }
 @media(max-width:480px){
+  .toolbar__inner{padding:6px 12px}
+  .toolbar__brand span{display:none}
+  .lang-btn{padding:4px 7px;font-size:.72rem}
+  .portal__inner{padding:24px 20px}
+  .card{padding:28px 22px}
   .impacto__grid{grid-template-columns:1fr}
-  .footer__grid{grid-template-columns:1fr}
 }
