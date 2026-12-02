@@ -19,51 +19,43 @@
 </head>
 <body class="subpage">
 
-  <!-- TOP BAR -->
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <span><span class="material-symbols-outlined" aria-hidden="true" style="font-size:1em;vertical-align:-3px">sign_language</span> Lengua de Signos de Guinea Ecuatorial</span>
-      <div class="topbar__tools">
-        <div id="a11yMount"></div>
+  <!-- BARRA SUPERIOR UNIFICADA -->
+  <div class="site-top">
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span><span class="material-symbols-outlined" aria-hidden="true" style="font-size:1em;vertical-align:-3px">sign_language</span> Lengua de Signos de Guinea Ecuatorial</span>
+        <div class="topbar__tools">
+          <div id="a11yMount"></div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="../" class="site-header__logo">
-        <img src="../img/logo-oficial.svg" alt="LSGE" style="height:42px;width:auto;margin-right:12px" onerror="this.src='../img/logo-oficial.png'">
-        <div>
-          <strong>LSGE</strong>
-          <small>Portal de Lingüística</small>
-        </div>
-      </a>
-      <nav class="site-nav">
-        <a href="../">Inicio</a>
-        <a href="../diccionario/">Diccionario</a>
-        <a href="#" class="active">Gramática</a>
-        <a href="../#mision">Quiénes somos</a>
-        <a href="../#contacto">Contacto</a>
-      </nav>
-      <button class="search-trigger" onclick="document.querySelector('.search-overlay').classList.toggle('open')" aria-label="Buscar en la gramática"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
-    </div>
-  </header>
-
-  <!-- SEARCH OVERLAY -->
-  <div class="search-overlay">
-    <div class="container">
-      <label class="sr-only" for="gramaticaSearch">Buscar en la gramática</label>
-      <input type="text" id="gramaticaSearch" placeholder="Buscar en la gramática..." style="width:100%;padding:20px 28px;font-size:1.2rem;border:none;border-radius:12px;font-family:'Inter',sans-serif;outline:none;box-shadow:0 8px 32px rgba(0,0,0,.15)">
-    </div>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="../" class="site-header__logo">
+          <img src="../img/logo-oficial.svg" alt="LSGE" onerror="this.src='../img/logo-oficial.png'">
+          <div>
+            <strong>LSGE</strong>
+            <small>Portal de Lingüística</small>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="../">Inicio</a>
+          <a href="../diccionario/">Diccionario</a>
+          <a href="index.html" class="active">Lingüística</a>
+          <a href="../#mision">Quiénes somos</a>
+          <a href="../#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
   </div>
 
   <!-- HERO -->
-  <section class="sub-hero" style="background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;padding:80px 0 60px;text-align:center">
+  <section class="sub-hero">
     <div class="container">
-      <nav class="breadcrumb" style="font-size:.78rem;opacity:.7;margin-bottom:24px"><a href="../" style="color:#fff">Inicio</a> &rsaquo; Gramática</nav>
-      <h1 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:12px;letter-spacing:-.02em">Gramática de la Lengua de Signos de Guinea Ecuatorial</h1>
-      <p style="font-size:1.1rem;opacity:.85;max-width:720px;margin:0 auto;line-height:1.7">Referencia lingüística completa organizada en 7 áreas de estudio. Basada en el modelo de gramáticas de referencia para lenguas de signos.</p>
+      <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../">Inicio</a> &rsaquo; Lingüística</nav>
+      <h1>Gramática de la Lengua de Signos de Guinea Ecuatorial</h1>
+      <p>Referencia lingüística organizada en 7 áreas de estudio. Basada en el modelo de gramáticas de referencia para lenguas de signos.</p>
     </div>
   </section>
 
@@ -93,9 +85,9 @@
           <h4 class="sidebar__title">Recursos relacionados</h4>
           <ul class="sidebar__links">
             <li><a href="../diccionario/"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">auto_stories</span> Diccionario Visual LSGE</a></li>
-            <li><a href="#"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">abc</span> Alfabeto Dactilológico</a></li>
-            <li><a href="#"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">videocam</span> Videoteca de Signos</a></li>
-            <li><a href="#"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">picture_as_pdf</span> Descargar Gramática (PDF)</a></li>
+            <li><a href="historia.html"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">history_edu</span> Historia de la LSGE</a></li>
+            <li><a href="comunidad.html"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">groups</span> Comunidad Lingüística</a></li>
+            <li><a href="estudio.html"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">science</span> El Estudio Lingüístico</a></li>
           </ul>
         </div>
         <div class="sidebar__section">

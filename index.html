@@ -166,6 +166,11 @@
   <!-- 2 y 3. LINGÜÍSTICA Y DICCIONARIO -->
   <section class="portales" id="portales">
     <div class="container">
+      <div class="section-header">
+        <span class="section-header__tag">Recursos LSGE</span>
+        <h2 class="section-header__title">Lingüística y Diccionario</h2>
+        <p class="section-header__desc">Explora nuestra investigación lingüística y el diccionario visual documentado desde nuestra comunidad.</p>
+      </div>
       <div class="portales__grid">
         <a href="linguistica/" class="portal portal--ling">
           <div class="portal__inner">
@@ -224,11 +229,16 @@
             </div>
           </div>
 
-          <div class="contacto__org" style="margin-top:24px">
+          <div class="contacto__org">
             <h4>Líderes de la comunidad</h4>
             <div class="leader-card">
-              <strong class="leader-card__name">Casimiro Ondo Obiang Ayevegue</strong>
-              <span class="leader-card__role">Presidente de LSGE</span>
+              <div class="leader-card__head">
+                <span class="leader-card__avatar" aria-hidden="true">CO</span>
+                <div>
+                  <strong class="leader-card__name">Casimiro Ondo Obiang Ayevegue</strong>
+                  <span class="leader-card__role">Presidente de LSGE</span>
+                </div>
+              </div>
               <p class="leader-card__bio">
                 <strong>Discapacidad:</strong> Persona sordociega.<br>
                 <strong>Profesión:</strong> Desarrollador interactivo y experto en documentos digitales accesibles.<br>
@@ -237,8 +247,13 @@
               </p>
             </div>
             <div class="leader-card">
-              <strong class="leader-card__name">Christian Sima</strong>
-              <span class="leader-card__role">Presidente de la Asociación ANPDA</span>
+              <div class="leader-card__head">
+                <span class="leader-card__avatar" aria-hidden="true">CS</span>
+                <div>
+                  <strong class="leader-card__name">Christian Sima</strong>
+                  <span class="leader-card__role">Presidente de la Asociación ANPDA</span>
+                </div>
+              </div>
               <p class="leader-card__bio">
                 <strong>Discapacidad:</strong> Discapacidad auditiva (usuario de implante coclear).<br>
                 <strong>Profesión:</strong> Bailarín y fotógrafo.<br>
@@ -249,6 +264,7 @@
         </div>
 
         <form class="contacto__form">
+          <h3 class="contacto__form-title">Envíanos un mensaje</h3>
           <div class="form__group">
             <label class="sr-only" for="fNombre" data-i18n="form_nombre">Nombre completo</label>
             <input type="text" id="fNombre" name="nombre" data-i18n-placeholder="form_nombre" placeholder="Nombre completo" autocomplete="name" required>

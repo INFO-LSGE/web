@@ -70,39 +70,34 @@
 <body class="subpage" id="app">
   <a href="#main" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- TOP BAR -->
-  <div class="toolbar">
-    <div class="container toolbar__inner">
-      <div class="toolbar__right">
-        <div class="toolbar__theme"><div id="a11yMount"></div></div>
-        <a href="../" class="toolbar__brand" aria-label="Asociación LSGE — inicio">
-          <img src="../img/logo-oficial.svg" alt="" class="toolbar__logo" onerror="this.src='../img/logo-oficial.png'">
-          <span>Asociación LSGE</span>
-        </a>
+  <!-- BARRA SUPERIOR UNIFICADA -->
+  <div class="site-top">
+    <div class="toolbar">
+      <div class="container toolbar__inner">
+        <div class="toolbar__right">
+          <div class="toolbar__theme"><div id="a11yMount"></div></div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <nav class="nav" id="nav" aria-label="Principal">
-    <div class="nav__container">
-      <a href="../" class="nav__logo" aria-label="Asociación LSGE — inicio">
-        <img src="../img/logo-oficial.svg" alt="" class="nav__logo-img" onerror="this.src='../img/logo-oficial.png'">
-        <span>LSGE</span>
-      </a>
-      <div class="nav__links" id="navLinks">
-        <a href="../#mision">Misión</a>
-        <a href="../#lsge">La Lengua</a>
-        <a href="../#comunidad">Comunidad</a>
-        <a href="../#servicios">Servicios</a>
-        <a href="../#impacto">Impacto</a>
-        <a href="../blog/">Blog</a>
-        <a href="../#contacto">Contacto</a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <div class="nav__container">
+        <a href="../" class="nav__logo" aria-label="Asociación LSGE — inicio">
+          <img src="../img/logo-oficial.svg" alt="" class="nav__logo-img" onerror="this.src='../img/logo-oficial.png'">
+          <span>LSGE</span>
+        </a>
+        <div class="nav__links" id="navLinks">
+          <a href="../#mision">Quiénes somos</a>
+          <a href="../linguistica/">Lingüística</a>
+          <a href="../diccionario/" class="active">Diccionario</a>
+          <a href="../#contacto">Contacto</a>
+        </div>
+        <button class="nav__toggle" id="navToggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <button class="nav__toggle" id="navToggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
 
   <main id="main">
