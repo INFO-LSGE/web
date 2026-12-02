@@ -178,7 +178,7 @@ a{text-decoration:none;color:inherit}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}33%{transform:translateY(-25px) rotate(3deg)}66%{transform:translateY(12px) rotate(-2deg)}}
 .hero__content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
 .hero__kicker{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:20px}
-.hero__title{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;color:var(--text);margin-bottom:24px;transition:color .3s}
+.hero__title{font-size:clamp(2rem,6vw,4.5rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;color:var(--text);margin-bottom:24px;transition:color .3s}
 .hero__subtitle{font-size:1.2rem;color:var(--text-secondary);max-width:600px;line-height:1.6;margin-bottom:40px;transition:color .3s}
 .hero__actions{display:flex;gap:16px;flex-wrap:wrap}
 .hero__scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
@@ -300,6 +300,13 @@ a{text-decoration:none;color:inherit}
 .org-grid{display:flex;flex-direction:column;gap:8px}
 .org-link{font-size:.9rem;color:var(--blue);padding:8px 0;transition:color .2s;border-bottom:1px solid var(--border)}
 .org-link:hover{color:var(--blue-dark)}
+.social-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.86rem;font-weight:600;transition:all .2s}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.leader-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-top:12px}
+.leader-card__name{display:block;font-size:1rem;font-weight:700;color:var(--text)}
+.leader-card__role{display:block;font-size:.85rem;color:var(--gold);font-weight:600;margin:2px 0 8px}
+.leader-card__bio{font-size:.88rem;line-height:1.6;color:var(--text-secondary);margin:0}
 .contacto__form{display:flex;flex-direction:column;gap:16px}
 .form__group input,.form__group select,.form__group textarea{width:100%;padding:14px 18px;border:1px solid var(--input-border);border-radius:10px;font-size:.95rem;font-family:inherit;transition:all .2s;background:var(--input-bg);color:var(--text);outline:none}
 .form__group input:focus,.form__group select:focus,.form__group textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,59,.15)}
@@ -332,17 +339,23 @@ a{text-decoration:none;color:inherit}
 @media(max-width:768px){
   html,body{overflow-x:hidden}
   .container{padding:0 18px}
-  .nav__links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:32px;z-index:999}
+  .nav__links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:28px;z-index:999}
   .nav__links.active{display:flex}
-  .nav__links a{font-size:1.2rem}
+  .nav__links a,.nav__links .nav__video-btn{font-size:1.2rem}
   .nav__toggle{display:flex;z-index:1000}
   .nav__toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
   .nav__toggle.active span:nth-child(2){opacity:0}
   .nav__toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
-  .mission{padding:64px 0 40px}
-  .portales{padding:0 0 64px}
-  .contacto{padding:64px 0}
-  .section-header__title{font-size:1.75rem}
+  .hero{min-height:auto;padding:124px 0 56px}
+  .hero__subtitle{font-size:1.02rem;margin-bottom:28px}
+  .hero__scroll{display:none}
+  .mission{padding:56px 0 36px}
+  .portales{padding:0 0 56px}
+  .contacto{padding:56px 0}
+  .contacto__grid{gap:32px}
+  .section-header{margin-bottom:36px}
+  .section-header__title{font-size:1.7rem}
+  .cards{gap:16px}
   .servicios__grid{grid-template-columns:1fr}
   .comunidad__grid{grid-template-columns:1fr}
   .impacto__grid{grid-template-columns:1fr 1fr}
