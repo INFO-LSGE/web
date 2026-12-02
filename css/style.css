@@ -350,6 +350,10 @@ html.a11y-guide .a11y-reading-guide{display:block}
 .leader-card__role{display:block;font-size:.82rem;color:var(--gold-text);font-weight:700;margin-top:2px}
 .leader-card__bio{font-size:.87rem;line-height:1.62;color:var(--text-secondary);margin:0}
 .leader-card__bio strong{color:var(--text);font-weight:600}
+.leader-card__links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.leader-social-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-alt);color:var(--blue);font-size:.82rem;font-weight:700;transition:all .2s}
+.leader-social-btn:hover{border-color:var(--brand-blue);background:var(--brand-blue);color:#fff}
+[data-theme="dark"] .leader-social-btn:hover{border-color:var(--gold);background:var(--gold);color:#0a1526}
 
 .contacto__form{display:flex;flex-direction:column;gap:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:32px;box-shadow:var(--card-shadow)}
 .contacto__form-title{font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:4px}
