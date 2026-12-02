@@ -4,7 +4,7 @@
 .topbar__tools{display:flex;align-items:center;gap:12px;font-size:.78rem;cursor:default}
 .topbar__tools button{background:none;border:none;color:#f8fafc;cursor:pointer;font-size:1rem}
 
-.site-header{background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px 0;position:sticky;top:26px;z-index:1001}
+.site-header{background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px 0;position:sticky;top:40px;z-index:1001}
 .site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .site-header__logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
 .site-header__logo-icon{font-size:2rem}
@@ -14,7 +14,8 @@
 .site-nav a{padding:8px 16px;border-radius:8px;font-size:.88rem;font-weight:500;color:var(--text-secondary);transition:all .2s}
 .site-nav a:hover{background:var(--bg-alt);color:var(--text)}
 .site-nav a.active{background:var(--navy);color:#fff}
-.search-trigger{background:none;border:none;font-size:1.1rem;cursor:pointer;padding:8px;border-radius:8px;transition:all .2s}
+[data-theme="dark"] .site-nav a.active{background:var(--gold);color:var(--navy-dark)}
+.search-trigger{background:none;border:none;font-size:1.1rem;cursor:pointer;padding:8px;border-radius:8px;color:var(--text);transition:all .2s}
 .search-trigger:hover{background:var(--bg-alt)}
 
 .search-overlay{position:fixed;top:0;left:0;right:0;z-index:1003;background:var(--bg-card);padding:16px 0;border-bottom:2px solid var(--gold);transform:translateY(-100%);transition:transform .3s;box-shadow:0 8px 32px rgba(0,0,0,.1)}
@@ -36,6 +37,7 @@
 .sidebar__link{display:block;padding:10px 14px;border-radius:8px;font-size:.88rem;font-weight:500;color:var(--text-secondary);text-decoration:none;transition:all .2s;border-left:3px solid transparent}
 .sidebar__link:hover{background:var(--bg-alt);color:var(--text);border-left-color:var(--border)}
 .sidebar__link.active{background:var(--gold-light);color:var(--navy);font-weight:700;border-left-color:var(--gold)}
+[data-theme="dark"] .sidebar__link.active{color:var(--gold-bright)}
 .sidebar__links{list-style:none}
 .sidebar__links a{display:block;padding:8px 0;font-size:.85rem;color:var(--text-secondary);text-decoration:none;border-bottom:1px solid var(--border);transition:all .2s}
 .sidebar__links a:hover{color:var(--gold)}
