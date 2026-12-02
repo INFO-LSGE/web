@@ -127,7 +127,7 @@ a{text-decoration:none;color:inherit}
 }
 
 /* === TOOLBAR === */
-.toolbar{background:var(--navy);border-bottom:1px solid rgba(200,161,59,.28);font-size:.88rem;position:fixed;top:0;left:0;right:0;z-index:1001;transition:background .3s}
+.toolbar{background:#154591;border-bottom:1px solid rgba(200,161,59,.35);font-size:.88rem;position:fixed;top:0;left:0;right:0;z-index:1001;transition:background .3s}
 .toolbar__inner{display:flex;justify-content:flex-end;align-items:center;padding:10px 24px}
 .toolbar__right{display:flex;align-items:center;gap:12px;margin-left:auto}
 .toolbar__brand{display:flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:var(--toolbar-text);text-decoration:none}
