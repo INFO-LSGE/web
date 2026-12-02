@@ -1,7 +1,39 @@
-/* Menú de navegación compartido con la portada */
+/* Menú de navegación e idiomas compartidos con la portada */
 (function () {
   'use strict';
 
+  /* --- IDIOMA COMPARTIDO --- */
+  function applyLang(lang) {
+    try { localStorage.setItem('lsge-lang', lang); } catch (e) {}
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      var active = b.dataset.lang === lang;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    document.documentElement.lang = lang;
+    if (typeof I18N === 'undefined') return;
+    var translations = I18N[lang] || I18N.es;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (translations[key]) el.innerHTML = translations[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      if (translations[key]) el.placeholder = translations[key];
+    });
+  }
+
+  var langBtns = document.querySelectorAll('.lang-btn');
+  if (langBtns.length) {
+    var savedLang = 'es';
+    try { savedLang = localStorage.getItem('lsge-lang') || 'es'; } catch (e) {}
+    applyLang(savedLang);
+    langBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () { applyLang(this.dataset.lang); });
+    });
+  }
+
+  /* --- NAV Y MENÚ MÓVIL --- */
   var nav = document.getElementById('nav');
   var toggle = document.getElementById('navToggle');
   var links = document.getElementById('navLinks');
