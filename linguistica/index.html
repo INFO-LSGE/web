@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../css/shell.css">
 </head>
 <body class="subpage">
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
 
   <!-- BARRA SUPERIOR UNIFICADA -->
   <div class="site-top">
@@ -44,7 +45,7 @@
         </a>
         <div class="nav__links" id="navLinks">
           <a href="../#mision" data-i18n="nav_mision">Quiénes somos</a>
-          <a href="../linguistica/" class="active" data-i18n="nav_linguistica">Lingüística</a>
+          <a href="../linguistica/" class="active" aria-current="page" data-i18n="nav_linguistica">Lingüística</a>
           <a href="../diccionario/" data-i18n="nav_diccionario">Diccionario</a>
           <a href="../#contacto" data-i18n="nav_contacto">Contacto</a>
         </div>
@@ -70,13 +71,13 @@
     <div class="container sub-layout__inner">
 
       <!-- SIDEBAR -->
-      <aside class="sidebar">
+      <aside class="sidebar" aria-label="Índice y recursos de lingüística">
         <div class="sidebar__section sidebar__summary">
-          <h4 class="sidebar__title">Resumen</h4>
+          <h2 class="sidebar__title">Resumen</h2>
           <p>La LSGE es una lengua visoespacial completa, con gramática propia y 5 parámetros fonológicos. Esta gramática de referencia documenta su estructura en 7 áreas de estudio, desde el contexto sociohistórico hasta la pragmática del discurso.</p>
         </div>
         <div class="sidebar__section">
-          <h4 class="sidebar__title">Áreas de estudio</h4>
+          <h2 class="sidebar__title">Áreas de estudio</h2>
           <ul class="sidebar__nav">
             <li><a href="#area1" class="sidebar__link active" data-area="area1"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">public</span> 1. Contexto Sociohistórico</a></li>
             <li><a href="#area2" class="sidebar__link" data-area="area2"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">graphic_eq</span> 2. Fonología</a></li>
@@ -88,7 +89,7 @@
           </ul>
         </div>
         <div class="sidebar__section">
-          <h4 class="sidebar__title">Recursos relacionados</h4>
+          <h2 class="sidebar__title">Recursos relacionados</h2>
           <ul class="sidebar__links">
             <li><a href="../diccionario/"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">auto_stories</span> Diccionario Visual LSGE</a></li>
             <li><a href="historia.html"><span class="material-symbols-outlined sidebar__icon" aria-hidden="true">history_edu</span> Historia de la LSGE</a></li>
@@ -97,7 +98,7 @@
           </ul>
         </div>
         <div class="sidebar__section">
-          <h4 class="sidebar__title">Referencias académicas</h4>
+          <h2 class="sidebar__title">Referencias académicas</h2>
           <div class="ref-list">
             <div class="ref-item"><span>Stokoe, W. (1960)</span> Sign Language Structure</div>
             <div class="ref-item"><span>Sandler, W. & Lillo-Martin, D. (2006)</span> Sign Language and Linguistic Universals</div>
@@ -109,7 +110,7 @@
       </aside>
 
       <!-- CONTENT -->
-      <main class="content">
+      <main id="main" class="content">
 
         <!-- ÁREA 1 -->
         <article class="area-section" id="area1">
@@ -308,7 +309,7 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
@@ -320,20 +321,20 @@
           </div>
         </div>
         <div class="footer__links">
-          <h4 data-i18n="footer_enlaces">Navegación</h4>
+          <h2 data-i18n="footer_enlaces">Navegación</h2>
           <a href="../#mision" data-i18n="nav_mision">Quiénes somos</a>
           <a href="../linguistica/" data-i18n="nav_linguistica">Lingüística</a>
           <a href="../diccionario/" data-i18n="nav_diccionario">Diccionario</a>
           <a href="../#contacto" data-i18n="nav_contacto">Contacto</a>
         </div>
         <div class="footer__links">
-          <h4 data-i18n="footer_redes">Redes y canal oficial</h4>
+          <h2 data-i18n="footer_redes">Redes y canal oficial</h2>
           <div class="footer__social">
-            <a href="https://whatsapp.com/channel/0029VbC4dJtL2AU2fCbIFh2W" target="_blank" rel="noopener">Canal WhatsApp</a>
-            <a href="https://www.instagram.com/lsge.info/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://x.com/info_lsge" target="_blank" rel="noopener">X / Twitter</a>
-            <a href="https://www.tiktok.com/@lsge.info" target="_blank" rel="noopener">TikTok</a>
-            <a href="https://www.facebook.com/profile.php?id=61594612984588" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://whatsapp.com/channel/0029VbC4dJtL2AU2fCbIFh2W" target="_blank" rel="noopener" aria-label="Canal oficial de WhatsApp de LSGE (se abre en nueva pestaña)">Canal WhatsApp</a>
+            <a href="https://www.instagram.com/lsge.info/" target="_blank" rel="noopener" aria-label="Instagram oficial de LSGE (se abre en nueva pestaña)">Instagram</a>
+            <a href="https://x.com/info_lsge" target="_blank" rel="noopener" aria-label="X / Twitter oficial de LSGE (se abre en nueva pestaña)">X / Twitter</a>
+            <a href="https://www.tiktok.com/@lsge.info" target="_blank" rel="noopener" aria-label="TikTok oficial de LSGE (se abre en nueva pestaña)">TikTok</a>
+            <a href="https://www.facebook.com/profile.php?id=61594612984588" target="_blank" rel="noopener" aria-label="Facebook oficial de LSGE (se abre en nueva pestaña)">Facebook</a>
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@
   'use strict';
 
   /* --- IDIOMA COMPARTIDO --- */
-  function applyLang(lang) {
+  function applyLang(lang, announce) {
     try { localStorage.setItem('lsge-lang', lang); } catch (e) {}
     document.querySelectorAll('.lang-btn').forEach(function (b) {
       var active = b.dataset.lang === lang;
@@ -11,25 +11,31 @@
       b.setAttribute('aria-pressed', String(active));
     });
     document.documentElement.lang = lang;
-    if (typeof I18N === 'undefined') return;
-    var translations = I18N[lang] || I18N.es;
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n');
-      if (translations[key]) el.innerHTML = translations[key];
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n-placeholder');
-      if (translations[key]) el.placeholder = translations[key];
-    });
+    if (typeof I18N !== 'undefined') {
+      var translations = I18N[lang] || I18N.es;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (translations[key]) el.innerHTML = translations[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        if (translations[key]) el.placeholder = translations[key];
+      });
+    }
+    if (announce) {
+      var st = document.getElementById('a11yStatus');
+      var names = { es: 'Español', fr: 'Français', fang: 'Fang', bubi: 'Bubi' };
+      if (st) { st.textContent = ''; setTimeout(function () { st.textContent = 'Idioma cambiado a ' + (names[lang] || lang) + '.'; }, 40); }
+    }
   }
 
   var langBtns = document.querySelectorAll('.lang-btn');
   if (langBtns.length) {
     var savedLang = 'es';
     try { savedLang = localStorage.getItem('lsge-lang') || 'es'; } catch (e) {}
-    applyLang(savedLang);
+    applyLang(savedLang, false);
     langBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () { applyLang(this.dataset.lang); });
+      btn.addEventListener('click', function () { applyLang(this.dataset.lang, true); });
     });
   }
 

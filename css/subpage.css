@@ -43,8 +43,8 @@
 .chapter:hover{border-color:var(--gold);box-shadow:var(--card-shadow-lg)}
 .chapter:has(> .chapter__body:only-child){grid-template-columns:1fr}
 .chapter__body{min-width:0}
-.chapter h3{font-size:1.1rem;font-weight:800;color:var(--text);margin-bottom:8px;letter-spacing:-.015em}
-.chapter:has(> .chapter__body:only-child) h3:last-child{margin-bottom:0}
+.chapter h2,.chapter h3{font-size:1.1rem;font-weight:800;color:var(--text);margin-bottom:8px;letter-spacing:-.015em}
+.chapter:has(> .chapter__body:only-child) h2:last-child,.chapter:has(> .chapter__body:only-child) h3:last-child{margin-bottom:0}
 .chapter p{font-size:.94rem;color:var(--text-secondary);line-height:1.74;margin-bottom:12px}
 .chapter p:last-child{margin-bottom:0}
 .chapter strong{color:var(--text)}

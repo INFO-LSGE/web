@@ -95,7 +95,7 @@
         <div class="nav__links" id="navLinks">
           <a href="../#mision" data-i18n="nav_mision">Quiénes somos</a>
           <a href="../linguistica/" data-i18n="nav_linguistica">Lingüística</a>
-          <a href="../diccionario/" class="active" data-i18n="nav_diccionario">Diccionario</a>
+          <a href="../diccionario/" class="active" aria-current="page" data-i18n="nav_diccionario">Diccionario</a>
           <a href="../#contacto" data-i18n="nav_contacto">Contacto</a>
         </div>
         <button class="nav__toggle" id="navToggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
@@ -145,7 +145,7 @@
       <!-- EMPTY STATE -->
       <div class="empty-state" id="emptyState" style="display:none;text-align:center;padding:60px 20px">
         <div style="font-size:4rem;margin-bottom:16px;color:var(--text-muted)"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:inherit">search_off</span></div>
-        <h3 style="font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:8px">No se encontraron signos</h3>
+        <h2 style="font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:8px">No se encontraron signos</h2>
         <p style="color:var(--text-secondary);margin-bottom:16px">Prueba con otra palabra o categoría.</p>
         <button class="cat-btn" onclick="LsgeDict.reset()">Mostrar todos los signos</button>
       </div>
@@ -196,7 +196,7 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
@@ -208,20 +208,20 @@
           </div>
         </div>
         <div class="footer__links">
-          <h4 data-i18n="footer_enlaces">Navegación</h4>
+          <h2 data-i18n="footer_enlaces">Navegación</h2>
           <a href="../#mision" data-i18n="nav_mision">Quiénes somos</a>
           <a href="../linguistica/" data-i18n="nav_linguistica">Lingüística</a>
           <a href="../diccionario/" data-i18n="nav_diccionario">Diccionario</a>
           <a href="../#contacto" data-i18n="nav_contacto">Contacto</a>
         </div>
         <div class="footer__links">
-          <h4 data-i18n="footer_redes">Redes y canal oficial</h4>
+          <h2 data-i18n="footer_redes">Redes y canal oficial</h2>
           <div class="footer__social">
-            <a href="https://whatsapp.com/channel/0029VbC4dJtL2AU2fCbIFh2W" target="_blank" rel="noopener">Canal WhatsApp</a>
-            <a href="https://www.instagram.com/lsge.info/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://x.com/info_lsge" target="_blank" rel="noopener">X / Twitter</a>
-            <a href="https://www.tiktok.com/@lsge.info" target="_blank" rel="noopener">TikTok</a>
-            <a href="https://www.facebook.com/profile.php?id=61594612984588" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://whatsapp.com/channel/0029VbC4dJtL2AU2fCbIFh2W" target="_blank" rel="noopener" aria-label="Canal oficial de WhatsApp de LSGE (se abre en nueva pestaña)">Canal WhatsApp</a>
+            <a href="https://www.instagram.com/lsge.info/" target="_blank" rel="noopener" aria-label="Instagram oficial de LSGE (se abre en nueva pestaña)">Instagram</a>
+            <a href="https://x.com/info_lsge" target="_blank" rel="noopener" aria-label="X / Twitter oficial de LSGE (se abre en nueva pestaña)">X / Twitter</a>
+            <a href="https://www.tiktok.com/@lsge.info" target="_blank" rel="noopener" aria-label="TikTok oficial de LSGE (se abre en nueva pestaña)">TikTok</a>
+            <a href="https://www.facebook.com/profile.php?id=61594612984588" target="_blank" rel="noopener" aria-label="Facebook oficial de LSGE (se abre en nueva pestaña)">Facebook</a>
           </div>
         </div>
       </div>

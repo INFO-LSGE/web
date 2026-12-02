@@ -338,7 +338,7 @@ html.a11y-guide .a11y-reading-guide{display:block}
 .contacto__item{display:inline-flex;align-items:center;gap:10px;font-size:.92rem;font-weight:600;color:var(--text);background:var(--bg-alt);border:1px solid var(--border);padding:10px 16px;border-radius:12px}
 .contacto__icon{font-size:1.2rem;color:var(--gold-text)}
 .contacto__org{margin-top:24px}
-.contacto__org h4{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:12px}
+.contacto__org h3,.contacto__org h4{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:12px}
 .social-links{display:flex;flex-wrap:wrap;gap:10px}
 .social-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.85rem;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:all .2s}
 .social-btn:hover{border-color:var(--brand-blue);background:var(--blue-light);color:var(--blue);transform:translateY(-1px)}
@@ -365,7 +365,7 @@ html.a11y-guide .a11y-reading-guide{display:block}
 .footer__logo img{background:#fff;padding:2px 4px;border-radius:6px}
 .footer__brand p{font-size:.88rem;color:var(--footer-muted);line-height:1.68;max-width:40ch}
 .footer__meta{margin-top:14px;font-size:.84rem;color:var(--footer-muted);display:flex;flex-wrap:wrap;gap:14px}
-.footer__links h4{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--footer-muted);margin-bottom:16px}
+.footer__links h2,.footer__links h3,.footer__links h4{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--footer-muted);margin-bottom:16px}
 .footer__links a{display:block;font-size:.9rem;color:var(--footer-muted);margin-bottom:10px;transition:color .2s}
 .footer__links a:hover{color:#fff}
 .footer__social{display:flex;flex-wrap:wrap;gap:8px}

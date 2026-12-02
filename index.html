@@ -133,11 +133,11 @@
 
   <main id="main">
   <!-- 1. PRESENTACIÓN DE LA ONG (voz propia de la comunidad sorda y sordociega) -->
-  <section class="mission" id="mision">
+  <section class="mission" id="mision" aria-labelledby="mision-heading">
     <div class="container">
       <div class="section-header">
         <span class="section-header__tag" data-i18n="mision_tag">Quiénes somos</span>
-        <h2 class="section-header__title" data-i18n="mision_title">Nuestra Asociación LSGE</h2>
+        <h2 class="section-header__title" id="mision-heading" data-i18n="mision_title">Nuestra Asociación LSGE</h2>
         <p class="section-header__desc" data-i18n="mision_desc">
           Nuestra asociación es la voz protagonista de nuestra comunidad sorda y sordociega en Guinea Ecuatorial. Defendemos y promovemos nuestra propia lengua nativa, la LSGE, desde nosotros mismos, sin intermediarios.
         </p>
@@ -164,11 +164,11 @@
   </section>
 
   <!-- 2 y 3. LINGÜÍSTICA Y DICCIONARIO -->
-  <section class="portales" id="portales">
+  <section class="portales" id="portales" aria-labelledby="portales-heading">
     <div class="container">
       <div class="section-header">
         <span class="section-header__tag">Recursos LSGE</span>
-        <h2 class="section-header__title">Lingüística y Diccionario</h2>
+        <h2 class="section-header__title" id="portales-heading">Lingüística y Diccionario</h2>
         <p class="section-header__desc">Explora nuestra investigación lingüística y el diccionario visual documentado desde nuestra comunidad.</p>
       </div>
       <div class="portales__grid">
@@ -199,12 +199,12 @@
   </section>
 
   <!-- 4. CONTACTO -->
-  <section class="contacto" id="contacto">
+  <section class="contacto" id="contacto" aria-labelledby="contacto-heading">
     <div class="container">
       <div class="contacto__grid">
         <div class="contacto__info">
           <span class="section-header__tag" data-i18n="con_tag">Contacto</span>
-          <h2 class="section-header__title" data-i18n="con_title">Contacta con nosotros</h2>
+          <h2 class="section-header__title" id="contacto-heading" data-i18n="con_title">Contacta con nosotros</h2>
           <p class="contacto__text" data-i18n="con_text">¿Tienes consultas sobre nuestra asociación, la LSGE, la lingüística o el diccionario? Escríbenos directamente.</p>
 
           <div class="contacto__items">
@@ -219,18 +219,18 @@
           </div>
 
           <div class="contacto__org" style="margin-top:20px">
-            <h4>Redes sociales y canal oficial</h4>
+            <h3>Redes sociales y canal oficial</h3>
             <div class="social-links">
-              <a href="https://whatsapp.com/channel/0029VbC4dJtL2AU2fCbIFh2W" target="_blank" rel="noopener" class="social-btn">Canal de WhatsApp</a>
-              <a href="https://www.instagram.com/lsge.info/" target="_blank" rel="noopener" class="social-btn">Instagram</a>
-              <a href="https://x.com/info_lsge" target="_blank" rel="noopener" class="social-btn">X / Twitter</a>
-              <a href="https://www.tiktok.com/@lsge.info" target="_blank" rel="noopener" class="social-btn">TikTok</a>
-              <a href="https://www.facebook.com/profile.php?id=61594612984588" target="_blank" rel="noopener" class="social-btn">Facebook</a>
+              <a href="https://whatsapp.com/channel/0029VbC4dJtL2AU2fCbIFh2W" target="_blank" rel="noopener" class="social-btn" aria-label="Canal oficial de WhatsApp de LSGE (se abre en nueva pestaña)">Canal de WhatsApp</a>
+              <a href="https://www.instagram.com/lsge.info/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram oficial de LSGE (se abre en nueva pestaña)">Instagram</a>
+              <a href="https://x.com/info_lsge" target="_blank" rel="noopener" class="social-btn" aria-label="X / Twitter oficial de LSGE (se abre en nueva pestaña)">X / Twitter</a>
+              <a href="https://www.tiktok.com/@lsge.info" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok oficial de LSGE (se abre en nueva pestaña)">TikTok</a>
+              <a href="https://www.facebook.com/profile.php?id=61594612984588" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook oficial de LSGE (se abre en nueva pestaña)">Facebook</a>
             </div>
           </div>
 
           <div class="contacto__org">
-            <h4>Líderes de la comunidad</h4>
+            <h3>Líderes de la comunidad</h3>
             <div class="leader-card">
               <div class="leader-card__head">
                 <span class="leader-card__avatar" aria-hidden="true">CO</span>
@@ -296,7 +296,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
@@ -308,20 +308,20 @@
           </div>
         </div>
         <div class="footer__links">
-          <h4 data-i18n="footer_enlaces">Navegación</h4>
+          <h2 data-i18n="footer_enlaces">Navegación</h2>
           <a href="#mision" data-i18n="nav_mision">Quiénes somos</a>
           <a href="linguistica/" data-i18n="nav_linguistica">Lingüística</a>
           <a href="diccionario/" data-i18n="nav_diccionario">Diccionario</a>
           <a href="#contacto" data-i18n="nav_contacto">Contacto</a>
         </div>
         <div class="footer__links">
-          <h4>Redes y canal oficial</h4>
+          <h2>Redes y canal oficial</h2>
           <div class="footer__social">
-            <a href="https://whatsapp.com/channel/0029VbC4dJtL2AU2fCbIFh2W" target="_blank" rel="noopener">Canal WhatsApp</a>
-            <a href="https://www.instagram.com/lsge.info/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://x.com/info_lsge" target="_blank" rel="noopener">X / Twitter</a>
-            <a href="https://www.tiktok.com/@lsge.info" target="_blank" rel="noopener">TikTok</a>
-            <a href="https://www.facebook.com/profile.php?id=61594612984588" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://whatsapp.com/channel/0029VbC4dJtL2AU2fCbIFh2W" target="_blank" rel="noopener" aria-label="Canal oficial de WhatsApp de LSGE (se abre en nueva pestaña)">Canal WhatsApp</a>
+            <a href="https://www.instagram.com/lsge.info/" target="_blank" rel="noopener" aria-label="Instagram oficial de LSGE (se abre en nueva pestaña)">Instagram</a>
+            <a href="https://x.com/info_lsge" target="_blank" rel="noopener" aria-label="X / Twitter oficial de LSGE (se abre en nueva pestaña)">X / Twitter</a>
+            <a href="https://www.tiktok.com/@lsge.info" target="_blank" rel="noopener" aria-label="TikTok oficial de LSGE (se abre en nueva pestaña)">TikTok</a>
+            <a href="https://www.facebook.com/profile.php?id=61594612984588" target="_blank" rel="noopener" aria-label="Facebook oficial de LSGE (se abre en nueva pestaña)">Facebook</a>
           </div>
         </div>
       </div>
