@@ -5,6 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diccionario Visual LSGE — Lengua de Signos de Guinea Ecuatorial</title>
   <meta name="description" content="Diccionario visual interactivo de la LSGE. Busque entre 560 signos con parámetros fonológicos, vídeos y buscador inteligente en tiempo real.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Asociación LSGE">
+  <meta name="keywords" content="diccionario de lengua de signos, LSGE, vocabulario, lengua nativa, fang, bubi, annobón, lingüística, educación, discapacidad, sordo, sordociego, Guinea Ecuatorial, Malabo, Bata, Mongomo">
+  <link rel="canonical" href="https://info-lsge.github.io/web/diccionario/">
+  <link rel="alternate" type="application/rss+xml" title="Blog de la Asociación LSGE" href="https://info-lsge.github.io/web/blog/rss.xml">
+  <link rel="alternate" type="application/feed+json" title="Blog de la Asociación LSGE (JSON Feed)" href="https://info-lsge.github.io/web/blog/feed.json">
+  <link rel="llms" type="text/plain" href="https://info-lsge.github.io/web/llms.txt">
+  <meta name="geo.region" content="GQ">
+  <meta name="geo.placename" content="Malabo, Bata, Mongomo">
+  <meta name="geo.position" content="3.7523;8.7742">
+  <meta name="ICBM" content="3.7523, 8.7742">
+  <meta property="og:site_name" content="LSGE — Lengua de Signos de Guinea Ecuatorial">
+  <meta property="og:title" content="Diccionario Visual LSGE — 560 signos">
+  <meta property="og:description" content="Diccionario visual interactivo de la Lengua de Signos de Guinea Ecuatorial: 560 signos con parámetros fonológicos, vídeos y buscador en tiempo real.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://info-lsge.github.io/web/diccionario/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://info-lsge.github.io/web/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diccionario Visual LSGE — 560 signos">
+  <meta name="twitter:description" content="560 signos de la LSGE con parámetros fonológicos, vídeos y buscador en tiempo real.">
+  <meta name="twitter:image" content="https://info-lsge.github.io/web/img/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "name": "Diccionario Visual LSGE",
+    "description": "Diccionario visual interactivo de la Lengua de Signos de Guinea Ecuatorial: 560 signos con glosa, categoría, parámetros fonológicos y vídeo.",
+    "url": "https://info-lsge.github.io/web/diccionario/",
+    "inLanguage": "es",
+    "keywords": "diccionario de signos, lengua de signos, LSGE, fang, bubi, annobón, sordo, sordociego, Guinea Ecuatorial",
+    "about": [
+      { "@type": "Language", "name": "Lengua de Signos de Guinea Ecuatorial", "alternateName": "LSGE" },
+      { "@type": "Language", "name": "Fang", "alternateName": "fan" },
+      { "@type": "Language", "name": "Bubi", "alternateName": "buw" },
+      { "@type": "Language", "name": "Fa d'Ambô", "alternateName": "annobonés" }
+    ],
+    "publisher": {
+      "@type": "NGO",
+      "name": "Asociación LSGE — Lengua de Signos de Guinea Ecuatorial",
+      "url": "https://info-lsge.github.io/web/",
+      "logo": "https://info-lsge.github.io/web/img/logo-oficial.png"
+    }
+  }
+  </script>
   <link rel="icon" href="../img/logo-oficial.svg?v=2" type="image/svg+xml">
   <link rel="alternate icon" href="../img/logo-oficial.png?v=2">
   <link rel="apple-touch-icon" href="../img/logo-oficial.png?v=2">
@@ -17,37 +64,46 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/subpage.css">
   <link rel="stylesheet" href="../css/tooltips.css">
+  <link rel="stylesheet" href="../css/lsge-media.css">
+  <link rel="stylesheet" href="../css/shell.css">
 </head>
 <body class="subpage" id="app">
   <a href="#main" class="skip-link">Saltar al contenido principal</a>
 
   <!-- TOP BAR -->
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <span><span class="material-symbols-outlined" aria-hidden="true" style="font-size:1em;vertical-align:-3px">auto_stories</span> Diccionario Visual LSGE — 560 signos documentados</span>
-      <div class="topbar__tools">
-        <div id="a11yMount"></div>
-        <span id="signCount">50 signos</span>
+  <div class="toolbar">
+    <div class="container toolbar__inner">
+      <div class="toolbar__right">
+        <div class="toolbar__theme"><div id="a11yMount"></div></div>
+        <a href="../" class="toolbar__brand" aria-label="Asociación LSGE — inicio">
+          <img src="../img/logo-oficial.svg" alt="" class="toolbar__logo" onerror="this.src='../img/logo-oficial.png'">
+          <span>Asociación LSGE</span>
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="../" class="site-header__logo">
-        <img src="../img/logo-oficial.svg" alt="LSGE" style="height:42px;width:auto;margin-right:12px" onerror="this.src='../img/logo-oficial.png'">
-        <div><strong>Diccionario LSGE</strong><small>Buscador inteligente</small></div>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <div class="nav__container">
+      <a href="../" class="nav__logo" aria-label="Asociación LSGE — inicio">
+        <img src="../img/logo-oficial.svg" alt="" class="nav__logo-img" onerror="this.src='../img/logo-oficial.png'">
+        <span>LSGE</span>
       </a>
-      <nav class="site-nav">
-        <a href="../">Inicio</a>
-        <a href="../linguistica/">Gramática</a>
-        <a href="#" class="active">Diccionario</a>
-      </nav>
+      <div class="nav__links" id="navLinks">
+        <a href="../#mision">Misión</a>
+        <a href="../#lsge">La Lengua</a>
+        <a href="../#comunidad">Comunidad</a>
+        <a href="../#servicios">Servicios</a>
+        <a href="../#impacto">Impacto</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#contacto">Contacto</a>
+      </div>
+      <button class="nav__toggle" id="navToggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </header>
+  </nav>
 
-  <a href="#main" class="skip-link">Saltar al contenido principal</a>
 
   <main id="main">
   <!-- SEARCH HERO -->
@@ -61,12 +117,14 @@
         <div class="search-box__input-wrap">
           <span class="search-box__icon material-symbols-outlined" aria-hidden="true">search</span>
           <input type="text" id="searchInput" class="search-box__input" placeholder="Buscar signo... (ej: HOLA, COMER, CASA)"
-            autocomplete="off" autofocus>
+            autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="suggestions" aria-describedby="searchHelp">
         </div>
-        <div class="search-box__suggestions" id="suggestions"></div>
+        <div class="search-box__suggestions" id="suggestions" role="listbox" aria-label="Sugerencias de signos" hidden></div>
       </div>
+      <p id="searchHelp" class="sr-only">Escribe una palabra y usa las flechas arriba y abajo para recorrer las sugerencias; pulsa Intro para abrir la ficha del signo.</p>
 
-      <div class="search-stats" id="searchStats" style="margin-top:16px;font-size:.82rem;opacity:.7;display:none">
+      <div class="search-stats" id="searchStats" role="status" aria-live="polite" style="margin-top:16px;font-size:.82rem;opacity:.7;display:none">
         <span id="statsText"></span>
       </div>
     </div>
@@ -77,7 +135,7 @@
     <div class="container">
 
       <!-- CATEGORIES -->
-      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:36px" id="categoryFilters"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:36px" id="categoryFilters" role="group" aria-label="Filtrar por categoría"></div>
 
       <!-- EMPTY STATE -->
       <div class="empty-state" id="emptyState" style="display:none;text-align:center;padding:60px 20px">
@@ -89,13 +147,13 @@
 
       <!-- GRID -->
       <div class="signos-grid" id="signosGrid"></div>
-      <p id="resultCount" style="text-align:center;margin-top:32px;font-size:.82rem;color:var(--text-muted)"></p>
+      <p id="resultCount" role="status" aria-live="polite" style="text-align:center;margin-top:32px;font-size:.82rem;color:var(--text-muted)"></p>
     </div>
   </section>
   </main>
 
   <!-- TOOLTIP (video popup) -->
-  <div class="tltp" id="tltp">
+  <div class="tltp" id="tltp" inert>
     <div class="tltp__vid" id="tltpVid">
       <video loop muted playsinline id="tltpVideo" style="width:100%;height:100%;object-fit:cover;border-radius:12px">
         <source src="" type="video/mp4">
@@ -105,7 +163,7 @@
     <div class="tltp__info">
       <strong class="tltp__glosa" id="tltpGlosa"></strong>
       <span class="tltp__params" id="tltpParams"></span>
-      <button class="tltp__detail-btn" id="tltpDetailBtn" onclick="LsgeDict.openDetail()"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:1em;vertical-align:-2px">assignment</span> Ver ficha completa</button>
+      <button class="tltp__detail-btn" id="tltpDetailBtn" tabindex="-1" onclick="LsgeDict.openDetail()"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:1em;vertical-align:-2px">assignment</span> Ver ficha completa</button>
     </div>
   </div>
 
@@ -133,22 +191,47 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container">
-      <div class="site-footer__grid">
-        <div><h4>Diccionario Visual LSGE</h4><p style="font-size:.85rem;color:var(--footer-muted);line-height:1.7">560 signos documentados con parámetros fonológicos. Herramienta interactiva para la comunidad sorda, intérpretes, investigadores y educadores.</p></div>
-        <div><h4>Navegar</h4><a href="../">Inicio</a><a href="../linguistica/">Gramática</a><a href="../#comunidad">Comunidad</a><a href="../#contacto">Contacto</a></div>
-        <div><h4>Recursos</h4><a href="#" onclick="LsgeDict.exportData()"><span class="material-symbols-outlined doc-link__icon" aria-hidden="true">download</span> Exportar datos</a><a href="#" onclick="LsgeDict.runTests()"><span class="material-symbols-outlined doc-link__icon" aria-hidden="true">science</span> Ejecutar tests</a><a href="#"><span class="material-symbols-outlined doc-link__icon" aria-hidden="true">api</span> API Diccionario</a></div>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="footer__logo"><img src="../img/logo-oficial.svg" alt="" style="height:22px;vertical-align:middle;margin-right:6px" onerror="this.src='../img/logo-oficial.png'"> LSGE</span>
+          <p>Asociación sin ánimo de lucro. Apolítica. Constituida en Malabo, Guinea Ecuatorial. Al amparo de la Ley Nº 1/1999 de Régimen de ONG.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Enlaces</h4>
+          <a href="../#mision">Misión</a>
+          <a href="../#lsge">La Lengua</a>
+          <a href="../#comunidad">Comunidad</a>
+          <a href="../#contacto">Contacto</a>
+        </div>
+        <div class="footer__links">
+          <h4>Recursos</h4>
+          <a href="../linguistica/">Gramática LSGE</a>
+          <a href="../diccionario/">Diccionario Visual</a>
+          <a href="../blog/">Blog</a>
+          <a href="../accesibilidad/">Accesibilidad</a>
+        </div>
+        <div class="footer__links">
+          <h4>Internacional</h4>
+          <a href="https://wfdeaf.org" target="_blank" rel="noopener">WFD</a>
+          <a href="https://wfdb.eu" target="_blank" rel="noopener">WFDB</a>
+          <a href="https://wasli.org" target="_blank" rel="noopener">WASLI</a>
+          <a href="https://www.un.org/development/desa/disabilities/" target="_blank" rel="noopener">ONU</a>
+        </div>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-        <p style="font-size:.78rem;color:var(--footer-muted)">&copy; 2026 Asociación LSGE · Diccionario Visual</p>
-        <p style="font-size:.78rem;color:var(--footer-muted)" id="testResult"></p>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Asociación LSGE — Lengua de Signos de Guinea Ecuatorial.</p>
+        <p>Hecho con dedicación por la comunidad sorda de Guinea Ecuatorial.</p>
       </div>
     </div>
   </footer>
 
+
   <script src="diccionario_data.js"></script>
   <script src="../js/tooltips.js"></script>
   <script src="../js/a11y-menu.js"></script>
+  <script src="../js/lsge-media.js"></script>
+  <script src="../js/nav-shared.js"></script>
 </body>
 </html>
