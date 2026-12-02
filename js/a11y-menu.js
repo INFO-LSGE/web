@@ -160,6 +160,10 @@
 
         '<fieldset class="a11y-group">' +
           '<legend>Color y contraste</legend>' +
+          '<div class="a11y-quick">' +
+            '<button type="button" class="a11y-btn" id="a11yWhite" aria-pressed="false">Blanco</button>' +
+            '<button type="button" class="a11y-btn" id="a11yBlack" aria-pressed="false">Negro</button>' +
+          '</div>' +
           '<button type="button" class="a11y-btn" id="a11yContrast" aria-pressed="false">Alto contraste</button>' +
           '<button type="button" class="a11y-btn" id="a11yInvert" aria-pressed="false">Invertir colores</button>' +
           '<div class="a11y-colors">' +
@@ -227,6 +231,8 @@
     var links = document.getElementById('a11yLinks');
     var contrast = document.getElementById('a11yContrast');
     var invert = document.getElementById('a11yInvert');
+    var whiteBtn = document.getElementById('a11yWhite');
+    var blackBtn = document.getElementById('a11yBlack');
     var cursor = document.getElementById('a11yCursor');
     var guide = document.getElementById('a11yGuide');
     var bgInput = document.getElementById('a11yBgColor');
@@ -244,6 +250,9 @@
     guide.checked = root.classList.contains('a11y-guide');
     contrast.setAttribute('aria-pressed', String(root.classList.contains('a11y-contrast')));
     invert.setAttribute('aria-pressed', String(root.classList.contains('a11y-invert')));
+    var curTheme = root.getAttribute('data-theme') || 'light';
+    whiteBtn.setAttribute('aria-pressed', String(curTheme === 'light'));
+    blackBtn.setAttribute('aria-pressed', String(curTheme === 'dark'));
 
     var savedBg = load(K.bg);
     var savedText = load(K.text);
@@ -318,6 +327,26 @@
       status(links.checked ? 'Enlaces subrayados.' : 'Subrayado de enlaces desactivado.');
     });
 
+    function setQuickTheme(theme, bg, text, msg) {
+      root.style.removeProperty('--custom-bg');
+      root.style.removeProperty('--custom-text');
+      drop(K.bg); drop(K.text);
+      root.setAttribute('data-theme', theme);
+      save(K.theme, theme);
+      bgInput.value = bg;
+      textInput.value = text;
+      whiteBtn.setAttribute('aria-pressed', String(theme === 'light'));
+      blackBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+      status(msg);
+    }
+
+    whiteBtn.addEventListener('click', function () {
+      setQuickTheme('light', '#ffffff', '#0f1e3a', 'Fondo blanco activado.');
+    });
+    blackBtn.addEventListener('click', function () {
+      setQuickTheme('dark', '#0d1117', '#e6edf3', 'Fondo negro activado.');
+    });
+
     contrast.addEventListener('click', function () {
       var on = !root.classList.contains('a11y-contrast');
       toggleClass('a11y-contrast', on);
@@ -352,10 +381,14 @@
     document.addEventListener('mousemove', moveGuide);
 
     bgInput.addEventListener('input', function () {
+      whiteBtn.setAttribute('aria-pressed', 'false');
+      blackBtn.setAttribute('aria-pressed', 'false');
       applyCustomColors(bgInput.value, null);
       status('Color de fondo cambiado.');
     });
     textInput.addEventListener('input', function () {
+      whiteBtn.setAttribute('aria-pressed', 'false');
+      blackBtn.setAttribute('aria-pressed', 'false');
       applyCustomColors(null, textInput.value);
       status('Color de texto cambiado.');
     });
