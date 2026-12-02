@@ -235,7 +235,8 @@ a{text-decoration:none;color:inherit}
 .portal--ling{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff}
 .portal--dic{background:linear-gradient(135deg,var(--gold),var(--gold-bright));color:var(--navy-dark)}
 .portal:hover{transform:translateY(-4px);box-shadow:var(--card-shadow-lg)}
-.portal__icon{font-size:3rem;flex-shrink:0;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border-radius:16px}
+.portal__icon{flex-shrink:0;width:112px;height:112px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border-radius:16px;overflow:hidden}
+.portal__img{width:100%;height:100%;object-fit:cover;display:block}
 .portal--dic .portal__icon{background:rgba(15,30,58,.08)}
 .portal__content{flex:1}
 .portal__tag{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;margin-bottom:12px}
@@ -247,7 +248,7 @@ a{text-decoration:none;color:inherit}
 .portal--dic .portal__link{border-bottom-color:rgba(15,30,58,.25)}
 .portal:hover .portal__link{border-bottom-color:rgba(255,255,255,.8)}
 .portal--dic:hover .portal__link{border-bottom-color:rgba(15,30,58,.6)}
-@media(max-width:768px){.portales__grid{grid-template-columns:1fr}.portal__inner{flex-direction:column;align-items:center;text-align:center}}
+@media(max-width:768px){.portales__grid{grid-template-columns:1fr}.portal__inner{flex-direction:column;align-items:center;text-align:center}.portal__icon{width:140px;height:140px}}
 .mission{padding:88px 0 64px;background:var(--bg);transition:background .3s}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{padding:40px 32px;border-radius:16px;transition:all .3s;border:1px solid transparent}
