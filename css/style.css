@@ -126,8 +126,9 @@ a{text-decoration:none;color:inherit}
   --tab-bg:#eee;--tab-active:#434343;--tab-text:#595959;
 }
 
-/* === TOOLBAR === */
-.toolbar{background:#154591;border-bottom:1px solid rgba(200,161,59,.35);font-size:.88rem;position:fixed;top:0;left:0;right:0;z-index:1001;transition:background .3s}
+/* === TOOLBAR + NAV UNIFICADOS === */
+.site-top{position:fixed;top:0;left:0;right:0;z-index:1001}
+.toolbar{background:#154591;border-bottom:1px solid rgba(200,161,59,.35);font-size:.88rem;position:relative;z-index:2;transition:background .3s}
 .toolbar__inner{display:flex;justify-content:flex-end;align-items:center;padding:10px 24px}
 .toolbar__right{display:flex;align-items:center;gap:12px;margin-left:auto}
 .toolbar__brand{display:flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:var(--toolbar-text);text-decoration:none}
@@ -170,7 +171,7 @@ a{text-decoration:none;color:inherit}
 .a11y-panel__link:hover{color:var(--gold)}
 
 /* === NAV === */
-.nav{position:fixed;top:58px;left:0;right:0;z-index:1000;transition:all .3s;padding:12px 0}
+.nav{position:relative;z-index:1;transition:all .3s;padding:12px 0;background:transparent}
 .nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--nav-shadow)}
 .nav__container{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
 .nav__logo{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:700;color:var(--text)}
