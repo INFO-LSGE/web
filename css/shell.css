@@ -1,10 +1,5 @@
 /* === CABECERA Y PIE COMPARTIDOS CON LA PORTADA === */
-body.subpage main{padding-top:114px}
 body.subpage .toolbar__right{margin-left:auto}
 body.subpage .nav__links a.active{color:var(--text)}
 body.subpage .nav__links a.active::after{width:100%}
 body.subpage .footer{margin-top:0}
-
-@media(max-width:768px){
-  body.subpage main{padding-top:106px}
-}

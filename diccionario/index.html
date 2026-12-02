@@ -102,35 +102,39 @@
 
   <main id="main">
   <!-- SEARCH HERO -->
-  <section class="search-hero" style="background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;padding:60px 0 50px;text-align:center">
-    <div class="container" style="max-width:700px">
-      <h1 style="font-size:2.5rem;font-weight:900;margin-bottom:8px;letter-spacing:-.02em">Diccionario Visual</h1>
-      <p style="font-size:1.05rem;opacity:.85;margin-bottom:32px">Busca cualquier signo. Pasa el cursor para ver parámetros y vídeo.</p>
+  <section class="page-hero page-hero--center">
+    <div class="container" style="max-width:720px">
+      <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../">Inicio</a><span>&rsaquo;</span><span>Diccionario</span></nav>
+      <p class="hero__kicker">560 signos documentados · LSGE</p>
+      <h1 class="page-hero__title">Diccionario Visual LSGE</h1>
+      <p class="page-hero__desc">Busca cualquier signo por palabra o categoría. Pulsa sobre una tarjeta para ver sus parámetros fonológicos y vídeo.</p>
 
-      <div class="search-box" id="searchBox">
-        <label class="sr-only" for="searchInput">Buscar signo</label>
-        <div class="search-box__input-wrap">
-          <span class="search-box__icon material-symbols-outlined" aria-hidden="true">search</span>
-          <input type="text" id="searchInput" class="search-box__input" placeholder="Buscar signo... (ej: HOLA, COMER, CASA)"
-            autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
-            aria-controls="suggestions" aria-describedby="searchHelp">
+      <div class="page-hero__search">
+        <div class="search-box" id="searchBox">
+          <label class="sr-only" for="searchInput">Buscar signo</label>
+          <div class="search-box__input-wrap">
+            <span class="search-box__icon material-symbols-outlined" aria-hidden="true">search</span>
+            <input type="text" id="searchInput" class="search-box__input" placeholder="Buscar signo... (ej: HOLA, COMER, CASA)"
+              autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+              aria-controls="suggestions" aria-describedby="searchHelp">
+          </div>
+          <div class="search-box__suggestions" id="suggestions" role="listbox" aria-label="Sugerencias de signos" hidden></div>
         </div>
-        <div class="search-box__suggestions" id="suggestions" role="listbox" aria-label="Sugerencias de signos" hidden></div>
-      </div>
-      <p id="searchHelp" class="sr-only">Escribe una palabra y usa las flechas arriba y abajo para recorrer las sugerencias; pulsa Intro para abrir la ficha del signo.</p>
+        <p id="searchHelp" class="sr-only">Escribe una palabra y usa las flechas arriba y abajo para recorrer las sugerencias; pulsa Intro para abrir la ficha del signo.</p>
 
-      <div class="search-stats" id="searchStats" role="status" aria-live="polite" style="margin-top:16px;font-size:.82rem;opacity:.7;display:none">
-        <span id="statsText"></span>
+        <div class="search-stats" id="searchStats" role="status" aria-live="polite">
+          <span id="statsText"></span>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- FILTERS + RESULTS -->
-  <section style="background:var(--bg);padding:32px 0 80px">
+  <section class="dict-section">
     <div class="container">
 
       <!-- CATEGORIES -->
-      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:36px" id="categoryFilters" role="group" aria-label="Filtrar por categoría"></div>
+      <div class="dict-categories" id="categoryFilters" role="group" aria-label="Filtrar por categoría"></div>
 
       <!-- EMPTY STATE -->
       <div class="empty-state" id="emptyState" style="display:none;text-align:center;padding:60px 20px">
@@ -190,34 +194,34 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <span class="footer__logo"><img src="../img/logo-oficial.svg" alt="" style="height:22px;vertical-align:middle;margin-right:6px" onerror="this.src='../img/logo-oficial.png'"> LSGE</span>
-          <p>Asociación sin ánimo de lucro. Apolítica. Constituida en Malabo, Guinea Ecuatorial. Al amparo de la Ley Nº 1/1999 de Régimen de ONG.</p>
+          <span class="footer__logo"><img src="../img/logo-oficial.svg" alt="" style="height:24px" onerror="this.src='../img/logo-oficial.png'"> LSGE</span>
+          <p>Asociación LSGE — La voz de la comunidad sorda y sordociega de Guinea Ecuatorial. Malabo, Guinea Ecuatorial.</p>
+          <div class="footer__meta">
+            <span>Malabo, Guinea Ecuatorial</span>
+            <span>lsge.eg@gmail.com</span>
+          </div>
         </div>
         <div class="footer__links">
-          <h4>Enlaces</h4>
-          <a href="../#mision">Misión</a>
-          <a href="../#lsge">La Lengua</a>
-          <a href="../#comunidad">Comunidad</a>
+          <h4>Navegación</h4>
+          <a href="../#mision">Quiénes somos</a>
+          <a href="../linguistica/">Lingüística</a>
+          <a href="../diccionario/">Diccionario</a>
           <a href="../#contacto">Contacto</a>
         </div>
         <div class="footer__links">
-          <h4>Recursos</h4>
-          <a href="../linguistica/">Gramática LSGE</a>
-          <a href="../diccionario/">Diccionario Visual</a>
-          <a href="../blog/">Blog</a>
-          <a href="../accesibilidad/">Accesibilidad</a>
-        </div>
-        <div class="footer__links">
-          <h4>Internacional</h4>
-          <a href="https://wfdeaf.org" target="_blank" rel="noopener">WFD</a>
-          <a href="https://wfdb.eu" target="_blank" rel="noopener">WFDB</a>
-          <a href="https://wasli.org" target="_blank" rel="noopener">WASLI</a>
-          <a href="https://www.un.org/development/desa/disabilities/" target="_blank" rel="noopener">ONU</a>
+          <h4>Redes y canal oficial</h4>
+          <div class="footer__social">
+            <a href="https://whatsapp.com/channel/0029VbC4dJtL2AU2fCbIFh2W" target="_blank" rel="noopener">Canal WhatsApp</a>
+            <a href="https://www.instagram.com/lsge.info/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://x.com/info_lsge" target="_blank" rel="noopener">X / Twitter</a>
+            <a href="https://www.tiktok.com/@lsge.info" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://www.facebook.com/profile.php?id=61594612984588" target="_blank" rel="noopener">Facebook</a>
+          </div>
         </div>
       </div>
       <div class="footer__bottom">
         <p>&copy; 2026 Asociación LSGE — Lengua de Signos de Guinea Ecuatorial.</p>
-        <p>Hecho con dedicación por la comunidad sorda de Guinea Ecuatorial.</p>
+        <p>Hecho desde y para nuestra comunidad sorda y sordociega de Guinea Ecuatorial.</p>
       </div>
     </div>
   </footer>
