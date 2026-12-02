@@ -49,7 +49,7 @@
 .chapter p:last-child{margin-bottom:0}
 .chapter strong{color:var(--text)}
 .chapter__sign{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--bg-alt);border:1px dashed var(--border);border-radius:14px;padding:18px 12px;min-height:130px}
-.chapter__sign .material-symbols-outlined{font-size:2rem;color:var(--gold);opacity:.85}
+.chapter__sign .material-symbols-outlined{font-size:2rem;color:var(--gold-text);opacity:1}
 .chapter__sign-label{font-size:.72rem;color:var(--text-muted);line-height:1.4}
 .doc-link{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;color:var(--blue);font-weight:700;text-decoration:none;padding:6px 0;border-bottom:2px solid var(--gold);transition:all .2s}
 .doc-link:hover{color:var(--gold-text);border-bottom-color:var(--blue)}
