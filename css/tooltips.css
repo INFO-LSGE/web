@@ -67,14 +67,13 @@
 @keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .modal__close{position:absolute;top:14px;right:14px;background:var(--bg-alt);border:1px solid var(--border);border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);transition:all .2s;z-index:2}
 .modal__close:hover{border-color:var(--gold);color:var(--gold-text)}
-.modal__vid{margin-bottom:20px;border-radius:14px;overflow:hidden;background:var(--bg-alt);position:relative}
+.modal__vid{margin-bottom:20px;border-radius:14px;overflow:hidden;background:var(--bg-alt);position:relative;user-select:none;-webkit-user-select:none}
 .modal__yt{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
-.modal__yt iframe{width:100%;height:100%;border:0;display:block}
+.modal__yt iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+.modal__yt-shield{position:absolute;inset:0;z-index:3;background:transparent;pointer-events:auto;user-select:none;-webkit-user-select:none}
 .modal__header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .modal__glosa{font-size:1.7rem;font-weight:800;color:var(--text);margin-bottom:4px;letter-spacing:-.02em}
 .modal__cat{display:inline-block;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gold-text);background:var(--gold-light);padding:4px 12px;border-radius:999px}
-.modal__yt-link{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;background:var(--brand-blue);color:#fff;font-size:.78rem;font-weight:700;text-decoration:none;transition:opacity .2s}
-.modal__yt-link:hover{opacity:.9}
 .modal__params{width:100%;border-collapse:collapse}
 .modal__params td{padding:10px 10px;border-bottom:1px solid var(--border);font-size:.88rem;vertical-align:top}
 .modal__params td:first-child{font-weight:700;color:var(--text);width:148px}
