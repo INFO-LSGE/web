@@ -1,6 +1,6 @@
 /*
  * LsgeDict — Motor de búsqueda del Diccionario Visual LSGE
- * v2.0 — Buscador en tiempo real con autocompletado, tooltips con vídeo y tests
+ * v2.1 — Buscador insensible a tildes, catálogo unificado y reproductor YouTube
  */
 var LsgeDict = (function() {
   'use strict';
@@ -8,11 +8,89 @@ var LsgeDict = (function() {
   /* === STATE === */
   var data = typeof SIGNOS !== 'undefined' ? SIGNOS : [];
   var activeCat = 'all';
+  var onlyVideo = false;
   var searchQuery = '';
   var debounceTimer = null;
   var currentSign = null;
   var categories = [];
   var totalShown = 0;
+
+  var CAT_ICONS = {
+    saludos: 'waving_hand',
+    familia: 'family_restroom',
+    comida: 'restaurant',
+    verbos: 'directions_run',
+    tiempo: 'schedule',
+    colores: 'palette',
+    numeros: '123',
+    lugares: 'location_on',
+    adjetivos: 'auto_awesome',
+    animales: 'pets',
+    casa: 'home',
+    cuerpo: 'favorite',
+    escuela: 'school',
+    naturaleza: 'park',
+    profesiones: 'work',
+    ropa: 'checkroom',
+    transporte: 'directions_bus',
+    otros: 'category'
+  };
+
+  var CAT_LABELS = {
+    saludos: 'Saludos',
+    familia: 'Familia y personas',
+    comida: 'Alimentos y bebida',
+    verbos: 'Verbos',
+    tiempo: 'Tiempo y clima',
+    colores: 'Colores, formas y números',
+    numeros: 'Números',
+    lugares: 'Lugares',
+    adjetivos: 'Adjetivos',
+    animales: 'Animales',
+    casa: 'Casa',
+    cuerpo: 'Cuerpo y salud',
+    escuela: 'Escuela',
+    naturaleza: 'Naturaleza',
+    profesiones: 'Profesiones',
+    ropa: 'Ropa',
+    transporte: 'Transporte',
+    otros: 'Otros'
+  };
+
+  function norm(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function hasVideo(s) {
+    return Boolean(s && (s.youtubeId || s.video));
+  }
+
+  function ytThumb(s) {
+    if (!s || !s.youtubeId) return '';
+    return s.thumbnailUrl || ('https://i.ytimg.com/vi/' + s.youtubeId + '/hqdefault.jpg');
+  }
+
+  function ytUrl(s) {
+    if (!s || !s.youtubeId) return '';
+    return s.youtubeUrl || ('https://www.youtube.com/watch?v=' + s.youtubeId);
+  }
+
+  function ytEmbedUrl(s) {
+    if (!s || !s.youtubeId) return '';
+    return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(s.youtubeId) + '?rel=0&autoplay=1';
+  }
 
   /* === DOM refs === */
   var els = {};
@@ -26,14 +104,19 @@ var LsgeDict = (function() {
     els.cats = document.getElementById('categoryFilters');
     els.resultCount = document.getElementById('resultCount');
     els.signCount = document.getElementById('signCount');
+    els.dictKicker = document.getElementById('dictKicker');
     els.tltp = document.getElementById('tltp');
     els.tltpGlosa = document.getElementById('tltpGlosa');
     els.tltpParams = document.getElementById('tltpParams');
     els.tltpVid = document.getElementById('tltpVid');
     els.tltpVideo = document.getElementById('tltpVideo');
+    els.tltpThumb = document.getElementById('tltpThumb');
+    els.tltpYtBadge = document.getElementById('tltpYtBadge');
     els.tltpPlaceholder = document.getElementById('tltpPlaceholder');
     els.modal = document.getElementById('modal');
     els.modalOverlay = document.getElementById('modalOverlay');
+    els.modalYt = document.getElementById('modalYt');
+    els.modalYtLink = document.getElementById('modalYtLink');
     els.testResult = document.getElementById('testResult');
   }
 
@@ -45,8 +128,9 @@ var LsgeDict = (function() {
     data.forEach(function(s, i) {
       if (!s.g) errors.push('Falta glosa en índice ' + i);
       if (!s.cat) errors.push('Falta cat en ' + (s.g || i));
-      if (s.g && seen[s.g]) errors.push('Duplicado: ' + s.g);
-      if (s.g) seen[s.g] = 1;
+      var k = s.g ? norm(s.g) : '';
+      if (k && seen[k]) errors.push('Duplicado: ' + s.g);
+      if (k) seen[k] = 1;
     });
     if (errors.length) { console.warn('Validación:', errors); }
     return errors.length === 0;
@@ -59,38 +143,81 @@ var LsgeDict = (function() {
     categories = Object.keys(set).sort();
   }
 
+  function updateKicker() {
+    if (!els.dictKicker) return;
+    var ytCount = data.filter(function(s) { return Boolean(s.youtubeId); }).length;
+    els.dictKicker.textContent = data.length + ' signos documentados · ' + ytCount + ' con vídeo en YouTube · LSGE';
+  }
+
   /* === BUILD CATEGORY BUTTONS === */
   function buildCats() {
     if (!els.cats) return;
-    var catIcons = {saludos:'waving_hand',familia:'family_restroom',comida:'restaurant',verbos:'directions_run',tiempo:'schedule',colores:'palette',numeros:'123',lugares:'location_on'};
-    var catLabels = {saludos:'Saludos',familia:'Familia',comida:'Comida',verbos:'Verbos',tiempo:'Tiempo',colores:'Colores',numeros:'Números',lugares:'Lugares'};
-    function btnHtml(cat, icon, label, active) {
-      return '<button class="cat-btn' + (active ? ' active' : '') + '" data-cat="' + cat + '">' +
-        '<span class="material-symbols-outlined" aria-hidden="true">' + icon + '</span> ' + label + '</button>';
+    var ytCount = data.filter(function(s) { return Boolean(s.youtubeId); }).length;
+    function btnHtml(cat, icon, label, active, extraClass) {
+      return '<button class="cat-btn' + (extraClass ? ' ' + extraClass : '') + (active ? ' active' : '') + '" data-cat="' + esc(cat) + '">' +
+        '<span class="material-symbols-outlined" aria-hidden="true">' + icon + '</span> ' + esc(label) + '</button>';
     }
-    var html = btnHtml('all', 'apps', 'Todos', true);
+    var html = btnHtml('all', 'apps', 'Todos (' + data.length + ')', true, '');
+    if (ytCount > 0) {
+      html += '<button class="cat-btn cat-btn--video" id="videoOnlyBtn" type="button" aria-pressed="false">' +
+        '<span class="material-symbols-outlined" aria-hidden="true">play_circle</span> Con vídeo YouTube (' + ytCount + ')</button>';
+    }
     categories.forEach(function(c) {
-      html += btnHtml(c, catIcons[c] || 'label', catLabels[c] || c, false);
+      html += btnHtml(c, CAT_ICONS[c] || 'label', CAT_LABELS[c] || c, false, '');
     });
     els.cats.innerHTML = html;
-    els.cats.querySelectorAll('.cat-btn').forEach(function(btn) {
+
+    els.cats.querySelectorAll('.cat-btn[data-cat]').forEach(function(btn) {
       btn.addEventListener('click', function() {
-        els.cats.querySelectorAll('.cat-btn').forEach(function(b){b.classList.remove('active')});
+        els.cats.querySelectorAll('.cat-btn[data-cat]').forEach(function(b) { b.classList.remove('active'); });
         this.classList.add('active');
         activeCat = this.dataset.cat;
         render();
       });
     });
+
+    var vBtn = document.getElementById('videoOnlyBtn');
+    if (vBtn) {
+      vBtn.addEventListener('click', function() {
+        onlyVideo = !onlyVideo;
+        this.classList.toggle('active', onlyVideo);
+        this.setAttribute('aria-pressed', String(onlyVideo));
+        render();
+      });
+    }
   }
 
-  /* === FILTER === */
+  /* === FILTER & RANK === */
+  function scoreSign(s, qNorm) {
+    if (!qNorm) return 1;
+    var gNorm = norm(s.g);
+    var defNorm = norm(s.def);
+    var idNorm = norm(s.id);
+    var catNorm = norm(CAT_LABELS[s.cat] || s.cat);
+    if (gNorm === qNorm || idNorm === qNorm) return 100;
+    if (gNorm.indexOf(qNorm) === 0) return 80;
+    if (gNorm.indexOf(qNorm) !== -1) return 60;
+    if (catNorm.indexOf(qNorm) !== -1 || defNorm.indexOf(qNorm) !== -1 || idNorm.indexOf(qNorm) !== -1) return 30;
+    return 0;
+  }
+
   function filter() {
-    return data.filter(function(s) {
-      if (activeCat !== 'all' && s.cat !== activeCat) return false;
-      if (!searchQuery) return true;
-      var q = searchQuery.toLowerCase();
-      return s.g.toLowerCase().indexOf(q) !== -1 || (s.def && s.def.toLowerCase().indexOf(q) !== -1);
+    var qNorm = norm(searchQuery);
+    var scored = [];
+    data.forEach(function(s) {
+      if (activeCat !== 'all' && s.cat !== activeCat) return;
+      if (onlyVideo && !s.youtubeId) return;
+      var sc = scoreSign(s, qNorm);
+      if (sc > 0) scored.push({ s: s, sc: sc });
     });
+    scored.sort(function(a, b) {
+      if (b.sc !== a.sc) return b.sc - a.sc;
+      var aYt = a.s.youtubeId ? 1 : 0;
+      var bYt = b.s.youtubeId ? 1 : 0;
+      if (bYt !== aYt) return bYt - aYt;
+      return (a.s.id || a.s.g).localeCompare(b.s.id || b.s.g);
+    });
+    return scored.map(function(x) { return x.s; });
   }
 
   /* === RENDER GRID === */
@@ -108,32 +235,45 @@ var LsgeDict = (function() {
     }
     if (els.empty) els.empty.style.display = 'none';
 
+    var frag = document.createDocumentFragment();
     results.forEach(function(s) {
       var card = document.createElement('div');
-      card.className = 'signo-card';
+      var hasYt = Boolean(s.youtubeId);
+      card.className = 'signo-card' + (hasYt ? ' signo-card--yt' : '');
       card.setAttribute('data-g', s.g);
       card.setAttribute('data-idx', data.indexOf(s));
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', 'Ver ficha de ' + s.g);
+      var catLabel = CAT_LABELS[s.cat] || s.cat;
+      var badgeHtml = hasYt
+        ? '<span class="signo-card__yt-badge">▶ YouTube</span>'
+        : '';
+      var hintIcon = hasYt ? 'play_circle' : (s.video ? 'videocam' : 'edit_note');
+      var hintText = hasYt ? 'Clic para ver el vídeo LSGE' : (s.video ? 'Pasa el cursor para ver el signo' : 'Clic para ver ficha');
       card.innerHTML =
         '<div class="signo-card__top">' +
-          '<div class="signo-card__icon" aria-hidden="true">' + (s.icon || '🤟') + '</div>' +
-          '<div><div class="signo-card__glosa">' + s.g + '</div><div class="signo-card__cat">' + s.cat + '</div></div>' +
+          '<div class="signo-card__icon" aria-hidden="true">' + esc(s.icon || '🤟') + '</div>' +
+          '<div><div class="signo-card__glosa">' + esc(s.g) + '</div><div class="signo-card__cat">' + esc(catLabel) + '</div></div>' +
+          badgeHtml +
         '</div>' +
-        '<div class="signo-card__def">' + (s.def || '') + '</div>' +
-        '<div class="signo-card__hint"><span class="material-symbols-outlined" aria-hidden="true">' + (s.video ? 'videocam' : 'edit_note') + '</span> ' + (s.video ? 'Pasa el cursor para ver el signo' : 'Clic para ver ficha') + '</div>';
-      card.addEventListener('mouseenter', function(e){showTooltip(s, e)});
+        '<div class="signo-card__def">' + esc(s.def || '') + '</div>' +
+        '<div class="signo-card__hint"><span class="material-symbols-outlined" aria-hidden="true">' + hintIcon + '</span> ' + esc(hintText) + '</div>';
+      card.addEventListener('mouseenter', function(e) { showTooltip(s, e); });
       card.addEventListener('mouseleave', hideTooltip);
-      card.addEventListener('mousemove', function(e){moveTooltip(e)});
-      card.addEventListener('click', function(){openDetail(s)});
-      card.addEventListener('focus', function(e){showTooltip(s, {clientX:e.target.getBoundingClientRect().left, clientY:e.target.getBoundingClientRect().top});});
+      card.addEventListener('mousemove', function(e) { moveTooltip(e); });
+      card.addEventListener('click', function() { openDetail(s); });
+      card.addEventListener('focus', function(e) {
+        var r = e.target.getBoundingClientRect();
+        showTooltip(s, { clientX: r.left, clientY: r.top });
+      });
       card.addEventListener('blur', hideTooltip);
-      card.addEventListener('keydown', function(e){
+      card.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(s); }
       });
-      els.grid.appendChild(card);
+      frag.appendChild(card);
     });
+    els.grid.appendChild(frag);
 
     if (els.resultCount) els.resultCount.textContent = totalShown + ' de ' + data.length + ' signos mostrados';
     if (els.signCount) els.signCount.textContent = totalShown + ' / ' + data.length;
@@ -143,7 +283,7 @@ var LsgeDict = (function() {
   /* === UPDATE STATS === */
   function updateStats(n) {
     if (!els.stats) return;
-    if (n < data.length || searchQuery) {
+    if (n < data.length || searchQuery || onlyVideo || activeCat !== 'all') {
       els.stats.style.display = 'block';
       els.statsText.textContent = n + ' resultado' + (n !== 1 ? 's' : '') + (searchQuery ? ' para "' + searchQuery + '"' : '');
     } else {
@@ -165,21 +305,28 @@ var LsgeDict = (function() {
 
   function showSuggestions() {
     if (!els.suggestions) return;
-    if (!searchQuery) { closeSuggestions(); return; }
-    var q = searchQuery.toLowerCase();
-    var matches = data.filter(function(s) {
-      return s.g.toLowerCase().indexOf(q) !== -1;
-    }).slice(0, 6);
+    var qNorm = norm(searchQuery);
+    if (!qNorm) { closeSuggestions(); return; }
+    var matches = [];
+    data.forEach(function(s) {
+      var sc = scoreSign(s, qNorm);
+      if (sc >= 60) matches.push({ s: s, sc: sc });
+    });
+    matches.sort(function(a, b) {
+      if (b.sc !== a.sc) return b.sc - a.sc;
+      return (b.s.youtubeId ? 1 : 0) - (a.s.youtubeId ? 1 : 0);
+    });
+    matches = matches.slice(0, 6).map(function(x) { return x.s; });
 
     if (!matches.length) { closeSuggestions(); return; }
 
     var html = '';
     matches.forEach(function(s, i) {
-      var highlighted = s.g.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
+      var catLabel = CAT_LABELS[s.cat] || s.cat;
       html += '<div class="suggestion-item" role="option" id="sugg-' + i + '" aria-selected="false" data-idx="' + data.indexOf(s) + '" data-i="' + i + '">' +
-                '<span class="suggestion-icon" aria-hidden="true">' + (s.icon || '🤟') + '</span>' +
-                '<span class="suggestion-text">' + highlighted + '</span>' +
-                '<span class="suggestion-cat">' + s.cat + '</span>' +
+                '<span class="suggestion-icon" aria-hidden="true">' + esc(s.icon || '🤟') + '</span>' +
+                '<span class="suggestion-text">' + esc(s.g) + (s.youtubeId ? ' ▶' : '') + '</span>' +
+                '<span class="suggestion-cat">' + esc(catLabel) + '</span>' +
               '</div>';
     });
     els.suggestions.innerHTML = html;
@@ -231,50 +378,46 @@ var LsgeDict = (function() {
     openDetail(sign);
   }
 
-  if (els.search) {
-    els.search.addEventListener('keydown', function(e) {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        if (els.suggestions.style.display !== 'block') return;
-        e.preventDefault();
-        highlightSuggestion(suggIndex + (e.key === 'ArrowDown' ? 1 : -1));
-        return;
-      }
-      if (e.key === 'Enter' && suggIndex >= 0) {
-        e.preventDefault();
-        var active = els.suggestions.querySelectorAll('.suggestion-item')[suggIndex];
-        if (active) chooseSuggestion(parseInt(active.dataset.idx, 10));
-        return;
-      }
-      if (e.key === 'Escape' && els.suggestions.style.display === 'block') {
-        e.stopPropagation();
-        closeSuggestions();
-        els.search.focus();
-      }
-    });
-  }
-
-  if (els.search) els.search.addEventListener('focus', function() { if (searchQuery) showSuggestions(); });
-
   /* === TOOLTIP === */
   var tipTimeout = null;
   function showTooltip(s, e) {
     if (tipTimeout) clearTimeout(tipTimeout);
     currentSign = s;
     els.tltpGlosa.textContent = s.g;
-    els.tltpParams.innerHTML =
-      '<strong>CM:</strong> ' + s.cm + ' | <strong>LOC:</strong> ' + s.loc + '<br>' +
-      '<strong>MOV:</strong> ' + s.mov + ' | <strong>OP:</strong> ' + s.op + (s.cnm ? ' | <strong>CNM:</strong> ' + s.cnm : '');
+    if (s.cm || s.loc || s.mov || s.op) {
+      els.tltpParams.innerHTML =
+        '<strong>CM:</strong> ' + esc(s.cm || '—') + ' | <strong>LOC:</strong> ' + esc(s.loc || '—') + '<br>' +
+        '<strong>MOV:</strong> ' + esc(s.mov || '—') + ' | <strong>OP:</strong> ' + esc(s.op || '—') +
+        (s.cnm ? ' | <strong>CNM:</strong> ' + esc(s.cnm) : '');
+    } else {
+      els.tltpParams.innerHTML =
+        '<strong>Categoría:</strong> ' + esc(CAT_LABELS[s.cat] || s.cat) +
+        (s.id ? ' | <strong>Código:</strong> ' + esc(s.id) : '');
+    }
     els.tltpPlaceholder.textContent = s.icon || '🤟';
 
-    if (s.video) {
-      els.tltpVid.style.display = 'block';
+    if (s.youtubeId) {
+      els.tltpVideo.pause();
+      els.tltpVideo.style.display = 'none';
+      els.tltpPlaceholder.style.display = 'none';
+      if (els.tltpThumb) {
+        els.tltpThumb.src = ytThumb(s);
+        els.tltpThumb.hidden = false;
+      }
+      if (els.tltpYtBadge) els.tltpYtBadge.hidden = false;
+    } else if (s.video) {
+      if (els.tltpThumb) els.tltpThumb.hidden = true;
+      if (els.tltpYtBadge) els.tltpYtBadge.hidden = true;
+      els.tltpVideo.style.display = 'block';
       els.tltpPlaceholder.style.display = 'none';
       var src = els.tltpVideo.querySelector('source');
       src.src = '../videos/' + s.video;
       els.tltpVideo.load();
       els.tltpVideo.play().catch(function(){});
     } else {
-      els.tltpVid.style.display = 'block';
+      if (els.tltpThumb) els.tltpThumb.hidden = true;
+      if (els.tltpYtBadge) els.tltpYtBadge.hidden = true;
+      els.tltpVideo.style.display = 'none';
       els.tltpPlaceholder.style.display = 'flex';
       els.tltpVideo.pause();
     }
@@ -291,7 +434,7 @@ var LsgeDict = (function() {
       els.tltp.setAttribute('inert', '');
       var detailBtn = document.getElementById('tltpDetailBtn');
       if (detailBtn) detailBtn.setAttribute('tabindex', '-1');
-      els.tltpVideo.pause();
+      if (els.tltpVideo) els.tltpVideo.pause();
     }, 200);
   }
 
@@ -303,17 +446,6 @@ var LsgeDict = (function() {
     els.tltp.style.top = y + 'px';
   }
 
-  if (els.tltp) {
-    els.tltp.addEventListener('mouseenter', function(){if(tipTimeout)clearTimeout(tipTimeout)});
-    els.tltp.addEventListener('mouseleave', function(){
-      els.tltp.classList.remove('visible');
-      els.tltp.setAttribute('inert', '');
-      var detailBtn = document.getElementById('tltpDetailBtn');
-      if (detailBtn) detailBtn.setAttribute('tabindex', '-1');
-      els.tltpVideo.pause();
-    });
-  }
-
   /* === MODAL DETAIL === */
   var lastFocused = null;
   function openDetail(s) {
@@ -323,13 +455,14 @@ var LsgeDict = (function() {
     lastFocused = document.activeElement;
     document.getElementById('modalGlosa').textContent = s.g;
     var modalCat = document.querySelector('.modal__cat');
-    if (modalCat) modalCat.textContent = s.cat;
-    document.getElementById('modalCM').textContent = s.cm;
-    document.getElementById('modalLOC').textContent = s.loc;
-    document.getElementById('modalMOV').textContent = s.mov;
-    document.getElementById('modalOP').textContent = s.op;
+    if (modalCat) modalCat.textContent = (CAT_LABELS[s.cat] || s.cat) + (s.id ? ' · ' + s.id : '');
+    document.getElementById('modalCM').textContent = s.cm || '—';
+    document.getElementById('modalLOC').textContent = s.loc || '—';
+    document.getElementById('modalMOV').textContent = s.mov || '—';
+    document.getElementById('modalOP').textContent = s.op || '—';
     document.getElementById('modalCNM').textContent = s.cnm || '—';
     document.getElementById('modalDef').textContent = s.def || '—';
+
     var overlay = document.getElementById('modalOverlay');
     overlay.style.display = 'flex';
     overlay.removeAttribute('aria-hidden');
@@ -339,13 +472,30 @@ var LsgeDict = (function() {
 
     var mv = document.getElementById('modalVideo');
     var mp = document.getElementById('modalPlaceholder');
-    if (s.video) {
+    if (els.modalYt) els.modalYt.innerHTML = '';
+
+    if (s.youtubeId && els.modalYt) {
+      mv.pause();
+      mv.style.display = 'none';
       mp.style.display = 'none';
-      mv.parentElement.style.display = 'block';
+      els.modalYt.hidden = false;
+      els.modalYt.innerHTML = '<iframe src="' + ytEmbedUrl(s) + '" title="' + esc(s.g) + ' (LSGE)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      if (els.modalYtLink) {
+        els.modalYtLink.href = ytUrl(s);
+        els.modalYtLink.hidden = false;
+      }
+    } else if (s.video) {
+      if (els.modalYt) els.modalYt.hidden = true;
+      if (els.modalYtLink) els.modalYtLink.hidden = true;
+      mp.style.display = 'none';
+      mv.style.display = 'block';
       mv.querySelector('source').src = '../videos/' + s.video;
-      mv.load(); mv.play().catch(function(){});
+      mv.load();
+      mv.play().catch(function(){});
     } else {
-      mv.parentElement.style.display = 'none';
+      if (els.modalYt) els.modalYt.hidden = true;
+      if (els.modalYtLink) els.modalYtLink.hidden = true;
+      mv.style.display = 'none';
       mp.style.display = 'flex';
       mp.textContent = s.icon || '🤟';
     }
@@ -356,15 +506,20 @@ var LsgeDict = (function() {
     overlay.style.display = 'none';
     overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    document.getElementById('modalVideo').pause();
+    var mv = document.getElementById('modalVideo');
+    if (mv) mv.pause();
+    if (els.modalYt) {
+      els.modalYt.innerHTML = '';
+      els.modalYt.hidden = true;
+    }
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 
   /* Trampa de foco en la ficha del signo */
   function trapModalFocus(e) {
     if (e.key !== 'Tab' || !els.modalOverlay || els.modalOverlay.style.display !== 'flex') return;
-    var f = els.modalOverlay.querySelectorAll('button, [href], video, [tabindex]:not([tabindex="-1"])');
-    f = Array.prototype.filter.call(f, function (el) { return el.offsetParent !== null; });
+    var f = els.modalOverlay.querySelectorAll('button, [href], video, iframe, [tabindex]:not([tabindex="-1"])');
+    f = Array.prototype.filter.call(f, function(el) { return el.offsetParent !== null; });
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -382,7 +537,17 @@ var LsgeDict = (function() {
     if (els.search) els.search.value = '';
     searchQuery = '';
     activeCat = 'all';
-    if (els.cats) { els.cats.querySelectorAll('.cat-btn').forEach(function(b){b.classList.toggle('active',b.dataset.cat==='all')}); }
+    onlyVideo = false;
+    if (els.cats) {
+      els.cats.querySelectorAll('.cat-btn[data-cat]').forEach(function(b) {
+        b.classList.toggle('active', b.dataset.cat === 'all');
+      });
+      var vBtn = document.getElementById('videoOnlyBtn');
+      if (vBtn) {
+        vBtn.classList.remove('active');
+        vBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
     render();
   }
 
@@ -393,16 +558,15 @@ var LsgeDict = (function() {
       try { fn(); passed++; logs.push('✅ ' + desc); }
       catch(e) { failed++; logs.push('❌ ' + desc + ' — ' + e.message); }
     }
-    t('SIGNOS es array', function(){ if(!Array.isArray(data)||!data.length)throw new Error('SIGNOS vacío o inválido') });
-    t('Cada signo tiene glosa', function(){ data.forEach(function(s,i){if(!s.g)throw new Error('índice '+i+' sin glosa')}) });
-    t('Cada signo tiene categoría', function(){ data.forEach(function(s,i){if(!s.cat)throw new Error(s.g+' sin categoría')}) });
-    t('No hay glosas duplicadas', function(){var m={};data.forEach(function(s){if(m[s.g])throw new Error(s.g+' duplicado');m[s.g]=1})});
-    t('Cada signo tiene 5 parámetros', function(){data.forEach(function(s){if(!s.cm||!s.loc||!s.mov||!s.op)throw new Error(s.g+' incompleto')})});
-    t('Grid renderiza', function(){if(!document.getElementById('signosGrid'))throw new Error('Grid no encontrado')});
-    t('Buscador existe', function(){if(!document.getElementById('searchInput'))throw new Error('Input no encontrado')});
-    t('Tooltip existe', function(){if(!document.getElementById('tltp'))throw new Error('Tooltip no encontrado')});
+    t('SIGNOS es array', function() { if (!Array.isArray(data) || !data.length) throw new Error('SIGNOS vacío o inválido'); });
+    t('Cada signo tiene glosa', function() { data.forEach(function(s, i) { if (!s.g) throw new Error('índice ' + i + ' sin glosa'); }); });
+    t('Cada signo tiene categoría', function() { data.forEach(function(s) { if (!s.cat) throw new Error(s.g + ' sin categoría'); }); });
+    t('No hay glosas duplicadas', function() { var m = {}; data.forEach(function(s) { var k = norm(s.g); if (m[k]) throw new Error(s.g + ' duplicado'); m[k] = 1; }); });
+    t('Grid renderiza', function() { if (!document.getElementById('signosGrid')) throw new Error('Grid no encontrado'); });
+    t('Buscador existe', function() { if (!document.getElementById('searchInput')) throw new Error('Input no encontrado'); });
+    t('Tooltip existe', function() { if (!document.getElementById('tltp')) throw new Error('Tooltip no encontrado'); });
 
-    var msg = passed + '/' + (passed+failed) + ' tests pasados';
+    var msg = passed + '/' + (passed + failed) + ' tests pasados';
     if (els.testResult) els.testResult.textContent = failed ? msg + ' (' + failed + ' fallos)' : msg;
     alert(msg + '\n\n' + logs.join('\n'));
     console.log('=== LSGE DICT TESTS ===\n' + logs.join('\n'));
@@ -415,9 +579,9 @@ var LsgeDict = (function() {
         closeSuggestions();
       } else if (els.modalOverlay && els.modalOverlay.style.display === 'flex') {
         closeDetail();
-      } else {
+      } else if (els.tltp) {
         els.tltp.classList.remove('visible');
-        els.tltpVideo.pause();
+        if (els.tltpVideo) els.tltpVideo.pause();
       }
     }
   }
@@ -435,39 +599,80 @@ var LsgeDict = (function() {
     if (!els.grid) { console.error('LsgeDict: grid no encontrado'); return; }
     if (!validateData()) { console.warn('LsgeDict: datos con errores, ver consola'); }
     extractCats();
+    updateKicker();
     buildCats();
     render();
 
-    if (els.search) els.search.addEventListener('input', onSearchInput);
+    if (els.search) {
+      els.search.addEventListener('input', onSearchInput);
+      els.search.addEventListener('focus', function() { if (searchQuery) showSuggestions(); });
+      els.search.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          if (els.suggestions.style.display !== 'block') return;
+          e.preventDefault();
+          highlightSuggestion(suggIndex + (e.key === 'ArrowDown' ? 1 : -1));
+          return;
+        }
+        if (e.key === 'Enter' && suggIndex >= 0) {
+          e.preventDefault();
+          var active = els.suggestions.querySelectorAll('.suggestion-item')[suggIndex];
+          if (active) chooseSuggestion(parseInt(active.dataset.idx, 10));
+          return;
+        }
+        if (e.key === 'Escape' && els.suggestions.style.display === 'block') {
+          e.stopPropagation();
+          closeSuggestions();
+          els.search.focus();
+        }
+      });
+    }
+
+    if (els.tltp) {
+      els.tltp.addEventListener('mouseenter', function() { if (tipTimeout) clearTimeout(tipTimeout); });
+      els.tltp.addEventListener('mouseleave', function() {
+        els.tltp.classList.remove('visible');
+        els.tltp.setAttribute('inert', '');
+        var detailBtn = document.getElementById('tltpDetailBtn');
+        if (detailBtn) detailBtn.setAttribute('tabindex', '-1');
+        if (els.tltpVideo) els.tltpVideo.pause();
+      });
+    }
+
     document.addEventListener('keydown', onKey);
     document.addEventListener('click', onClickOutside);
     if (els.modalOverlay) {
-      els.modalOverlay.addEventListener('click', function(e){if(e.target===this)closeDetail()});
+      els.modalOverlay.addEventListener('click', function(e) { if (e.target === this) closeDetail(); });
       els.modalOverlay.addEventListener('keydown', trapModalFocus);
       els.modalOverlay.setAttribute('aria-hidden', 'true');
     }
 
-    /* si el vídeo no existe (404) o falla, volver al icono en vez de quedar en negro */
-    if (els.tltpVideo) els.tltpVideo.addEventListener('error', function(){
-      els.tltpPlaceholder.style.display = 'flex';
-    });
+    if (els.tltpVideo) {
+      els.tltpVideo.addEventListener('error', function() {
+        if (!currentSign || !currentSign.youtubeId) {
+          els.tltpVideo.style.display = 'none';
+          els.tltpPlaceholder.style.display = 'flex';
+        }
+      });
+    }
     var modalVideoEl = document.getElementById('modalVideo');
-    if (modalVideoEl) modalVideoEl.addEventListener('error', function(){
-      var mp = document.getElementById('modalPlaceholder');
-      modalVideoEl.parentElement.style.display = 'none';
-      mp.style.display = 'flex';
-      mp.textContent = (currentSign && currentSign.icon) || '🤟';
-    });
+    if (modalVideoEl) {
+      modalVideoEl.addEventListener('error', function() {
+        if (!currentSign || !currentSign.youtubeId) {
+          var mp = document.getElementById('modalPlaceholder');
+          modalVideoEl.style.display = 'none';
+          mp.style.display = 'flex';
+          mp.textContent = (currentSign && currentSign.icon) || '🤟';
+        }
+      });
+    }
 
-    /* auto-run tests silently */
     setTimeout(runSilentTests, 500);
   }
 
   function runSilentTests() {
     try {
       if (!Array.isArray(data) || !data.length) throw new Error('Datos');
-      data.forEach(function(s) { if(!s.g) throw new Error('Glosa'); });
-      var ok = true;
+      data.forEach(function(s) { if (!s.g) throw new Error('Glosa'); });
     } catch(e) { console.error('LsgeDict test: ' + e.message); }
   }
 
