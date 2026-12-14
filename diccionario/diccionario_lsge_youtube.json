@@ -6,11 +6,11 @@
     "title": "LSGE Guinea Ecuatorial",
     "customUrl": "@lsgeguineaecuatorial7321"
   },
-  "updatedAt": "2026-12-13T00:19:08Z",
+  "updatedAt": "2026-12-14T00:18:26Z",
   "stats": {
     "total": 387,
-    "uploaded": 10,
-    "pending": 377
+    "uploaded": 20,
+    "pending": 367
   },
   "entries": [
     {
@@ -192,13 +192,13 @@
       "prioridad": 1,
       "archivo": "PERDÓN_azul_marino.mp4",
       "youtubeTitle": "PERDÓN — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "tl22TehnVgs",
+      "url": "https://www.youtube.com/watch?v=tl22TehnVgs",
+      "embedUrl": "https://www.youtube.com/embed/tl22TehnVgs",
+      "thumbnailUrl": "https://i.ytimg.com/vi/tl22TehnVgs/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:08Z"
     },
     {
       "id": "A1-012",
@@ -209,13 +209,13 @@
       "prioridad": 1,
       "archivo": "DISCULPE_azul_marino.mp4",
       "youtubeTitle": "DISCULPE — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "Ie0uTBu6YKE",
+      "url": "https://www.youtube.com/watch?v=Ie0uTBu6YKE",
+      "embedUrl": "https://www.youtube.com/embed/Ie0uTBu6YKE",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Ie0uTBu6YKE/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:10Z"
     },
     {
       "id": "A1-013",
@@ -226,13 +226,13 @@
       "prioridad": 1,
       "archivo": "SÍ_azul_marino.mp4",
       "youtubeTitle": "SÍ — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "7PQF5f0Z-JA",
+      "url": "https://www.youtube.com/watch?v=7PQF5f0Z-JA",
+      "embedUrl": "https://www.youtube.com/embed/7PQF5f0Z-JA",
+      "thumbnailUrl": "https://i.ytimg.com/vi/7PQF5f0Z-JA/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:12Z"
     },
     {
       "id": "A1-014",
@@ -243,13 +243,13 @@
       "prioridad": 1,
       "archivo": "NO_azul_marino.mp4",
       "youtubeTitle": "NO — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "20fM7NoyNqQ",
+      "url": "https://www.youtube.com/watch?v=20fM7NoyNqQ",
+      "embedUrl": "https://www.youtube.com/embed/20fM7NoyNqQ",
+      "thumbnailUrl": "https://i.ytimg.com/vi/20fM7NoyNqQ/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:14Z"
     },
     {
       "id": "A1-015",
@@ -260,13 +260,13 @@
       "prioridad": 1,
       "archivo": "BIENVENIDO_azul_marino.mp4",
       "youtubeTitle": "BIENVENIDO — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "dmaIquYkM2c",
+      "url": "https://www.youtube.com/watch?v=dmaIquYkM2c",
+      "embedUrl": "https://www.youtube.com/embed/dmaIquYkM2c",
+      "thumbnailUrl": "https://i.ytimg.com/vi/dmaIquYkM2c/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:16Z"
     },
     {
       "id": "A1-016",
@@ -277,13 +277,13 @@
       "prioridad": 1,
       "archivo": "BUENAS_azul_marino.mp4",
       "youtubeTitle": "BUENAS — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "INuEtvzkO8g",
+      "url": "https://www.youtube.com/watch?v=INuEtvzkO8g",
+      "embedUrl": "https://www.youtube.com/embed/INuEtvzkO8g",
+      "thumbnailUrl": "https://i.ytimg.com/vi/INuEtvzkO8g/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:18Z"
     },
     {
       "id": "A1-017",
@@ -294,13 +294,13 @@
       "prioridad": 1,
       "archivo": "QUÉ_TAL_azul_marino.mp4",
       "youtubeTitle": "QUÉ TAL — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "7hNG93HWsAE",
+      "url": "https://www.youtube.com/watch?v=7hNG93HWsAE",
+      "embedUrl": "https://www.youtube.com/embed/7hNG93HWsAE",
+      "thumbnailUrl": "https://i.ytimg.com/vi/7hNG93HWsAE/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:20Z"
     },
     {
       "id": "A1-018",
@@ -311,13 +311,13 @@
       "prioridad": 1,
       "archivo": "MUCHO_GUSTO_azul_marino.mp4",
       "youtubeTitle": "MUCHO GUSTO — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "4Fyc0ny9VrU",
+      "url": "https://www.youtube.com/watch?v=4Fyc0ny9VrU",
+      "embedUrl": "https://www.youtube.com/embed/4Fyc0ny9VrU",
+      "thumbnailUrl": "https://i.ytimg.com/vi/4Fyc0ny9VrU/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:22Z"
     },
     {
       "id": "A1-019",
@@ -328,13 +328,13 @@
       "prioridad": 1,
       "archivo": "LO_SIENTO_azul_marino.mp4",
       "youtubeTitle": "LO SIENTO — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "A_tLvLnAFh8",
+      "url": "https://www.youtube.com/watch?v=A_tLvLnAFh8",
+      "embedUrl": "https://www.youtube.com/embed/A_tLvLnAFh8",
+      "thumbnailUrl": "https://i.ytimg.com/vi/A_tLvLnAFh8/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:24Z"
     },
     {
       "id": "A1-020",
@@ -345,13 +345,13 @@
       "prioridad": 1,
       "archivo": "HASTA_PRONTO_azul_marino.mp4",
       "youtubeTitle": "HASTA PRONTO — LSGE",
-      "videoId": null,
-      "url": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
+      "videoId": "X7rKySQTNRo",
+      "url": "https://www.youtube.com/watch?v=X7rKySQTNRo",
+      "embedUrl": "https://www.youtube.com/embed/X7rKySQTNRo",
+      "thumbnailUrl": "https://i.ytimg.com/vi/X7rKySQTNRo/hqdefault.jpg",
       "privacyStatus": "unlisted",
-      "status": "pending",
-      "uploadedAt": null
+      "status": "uploaded",
+      "uploadedAt": "2026-12-14T00:18:26Z"
     },
     {
       "id": "A1-021",

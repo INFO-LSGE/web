@@ -192,7 +192,11 @@ var SIGNOS = [
     "op": "Cuerpo",
     "cnm": "Cabeza baja",
     "def": "Disculpa.",
-    "video": ""
+    "video": "",
+    "youtubeId": "tl22TehnVgs",
+    "youtubeUrl": "https://www.youtube.com/watch?v=tl22TehnVgs",
+    "embedUrl": "https://www.youtube.com/embed/tl22TehnVgs",
+    "thumbnailUrl": "https://i.ytimg.com/vi/tl22TehnVgs/hqdefault.jpg"
   },
   {
     "g": "DISCULPE",
@@ -206,7 +210,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de disculpe en LSGE (Saludos).",
-    "video": ""
+    "video": "",
+    "youtubeId": "Ie0uTBu6YKE",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Ie0uTBu6YKE",
+    "embedUrl": "https://www.youtube.com/embed/Ie0uTBu6YKE",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Ie0uTBu6YKE/hqdefault.jpg"
   },
   {
     "g": "SÍ",
@@ -220,7 +228,11 @@ var SIGNOS = [
     "op": "Frente",
     "cnm": "Cabeza asintiendo",
     "def": "Afirmación.",
-    "video": ""
+    "video": "",
+    "youtubeId": "7PQF5f0Z-JA",
+    "youtubeUrl": "https://www.youtube.com/watch?v=7PQF5f0Z-JA",
+    "embedUrl": "https://www.youtube.com/embed/7PQF5f0Z-JA",
+    "thumbnailUrl": "https://i.ytimg.com/vi/7PQF5f0Z-JA/hqdefault.jpg"
   },
   {
     "g": "NO",
@@ -234,7 +246,11 @@ var SIGNOS = [
     "op": "Frente",
     "cnm": "Cabeza negando",
     "def": "Negación.",
-    "video": ""
+    "video": "",
+    "youtubeId": "20fM7NoyNqQ",
+    "youtubeUrl": "https://www.youtube.com/watch?v=20fM7NoyNqQ",
+    "embedUrl": "https://www.youtube.com/embed/20fM7NoyNqQ",
+    "thumbnailUrl": "https://i.ytimg.com/vi/20fM7NoyNqQ/hqdefault.jpg"
   },
   {
     "g": "BIENVENIDO",
@@ -248,7 +264,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de bienvenido en LSGE (Saludos).",
-    "video": ""
+    "video": "",
+    "youtubeId": "dmaIquYkM2c",
+    "youtubeUrl": "https://www.youtube.com/watch?v=dmaIquYkM2c",
+    "embedUrl": "https://www.youtube.com/embed/dmaIquYkM2c",
+    "thumbnailUrl": "https://i.ytimg.com/vi/dmaIquYkM2c/hqdefault.jpg"
   },
   {
     "g": "BUENAS",
@@ -262,7 +282,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de buenas en LSGE (Saludos).",
-    "video": ""
+    "video": "",
+    "youtubeId": "INuEtvzkO8g",
+    "youtubeUrl": "https://www.youtube.com/watch?v=INuEtvzkO8g",
+    "embedUrl": "https://www.youtube.com/embed/INuEtvzkO8g",
+    "thumbnailUrl": "https://i.ytimg.com/vi/INuEtvzkO8g/hqdefault.jpg"
   },
   {
     "g": "QUÉ TAL",
@@ -276,7 +300,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de qué tal en LSGE (Saludos).",
-    "video": ""
+    "video": "",
+    "youtubeId": "7hNG93HWsAE",
+    "youtubeUrl": "https://www.youtube.com/watch?v=7hNG93HWsAE",
+    "embedUrl": "https://www.youtube.com/embed/7hNG93HWsAE",
+    "thumbnailUrl": "https://i.ytimg.com/vi/7hNG93HWsAE/hqdefault.jpg"
   },
   {
     "g": "MUCHO GUSTO",
@@ -290,7 +318,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de mucho gusto en LSGE (Saludos).",
-    "video": ""
+    "video": "",
+    "youtubeId": "4Fyc0ny9VrU",
+    "youtubeUrl": "https://www.youtube.com/watch?v=4Fyc0ny9VrU",
+    "embedUrl": "https://www.youtube.com/embed/4Fyc0ny9VrU",
+    "thumbnailUrl": "https://i.ytimg.com/vi/4Fyc0ny9VrU/hqdefault.jpg"
   },
   {
     "g": "LO SIENTO",
@@ -304,7 +336,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de lo siento en LSGE (Saludos).",
-    "video": ""
+    "video": "",
+    "youtubeId": "A_tLvLnAFh8",
+    "youtubeUrl": "https://www.youtube.com/watch?v=A_tLvLnAFh8",
+    "embedUrl": "https://www.youtube.com/embed/A_tLvLnAFh8",
+    "thumbnailUrl": "https://i.ytimg.com/vi/A_tLvLnAFh8/hqdefault.jpg"
   },
   {
     "g": "HASTA PRONTO",
@@ -318,7 +354,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de hasta pronto en LSGE (Saludos).",
-    "video": ""
+    "video": "",
+    "youtubeId": "X7rKySQTNRo",
+    "youtubeUrl": "https://www.youtube.com/watch?v=X7rKySQTNRo",
+    "embedUrl": "https://www.youtube.com/embed/X7rKySQTNRo",
+    "thumbnailUrl": "https://i.ytimg.com/vi/X7rKySQTNRo/hqdefault.jpg"
   },
   {
     "g": "HOMBRE",
