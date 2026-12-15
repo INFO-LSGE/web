@@ -372,7 +372,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de hombre en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "cXQwCLyb1JQ",
+    "youtubeUrl": "https://www.youtube.com/watch?v=cXQwCLyb1JQ",
+    "embedUrl": "https://www.youtube.com/embed/cXQwCLyb1JQ",
+    "thumbnailUrl": "https://i.ytimg.com/vi/cXQwCLyb1JQ/hqdefault.jpg"
   },
   {
     "g": "MUJER",
@@ -386,7 +390,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de mujer en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "uMIr3D5pMCM",
+    "youtubeUrl": "https://www.youtube.com/watch?v=uMIr3D5pMCM",
+    "embedUrl": "https://www.youtube.com/embed/uMIr3D5pMCM",
+    "thumbnailUrl": "https://i.ytimg.com/vi/uMIr3D5pMCM/hqdefault.jpg"
   },
   {
     "g": "NIÑO",
@@ -400,7 +408,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de niño en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "7uyk5pH9DG0",
+    "youtubeUrl": "https://www.youtube.com/watch?v=7uyk5pH9DG0",
+    "embedUrl": "https://www.youtube.com/embed/7uyk5pH9DG0",
+    "thumbnailUrl": "https://i.ytimg.com/vi/7uyk5pH9DG0/hqdefault.jpg"
   },
   {
     "g": "NIÑA",
@@ -414,7 +426,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de niña en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "hfkp6lfiUMs",
+    "youtubeUrl": "https://www.youtube.com/watch?v=hfkp6lfiUMs",
+    "embedUrl": "https://www.youtube.com/embed/hfkp6lfiUMs",
+    "thumbnailUrl": "https://i.ytimg.com/vi/hfkp6lfiUMs/hqdefault.jpg"
   },
   {
     "g": "BEBÉ",
@@ -428,7 +444,11 @@ var SIGNOS = [
     "op": "Arriba",
     "cnm": "Sonrisa",
     "def": "Bebé recién nacido.",
-    "video": ""
+    "video": "",
+    "youtubeId": "8ZMvilruZaM",
+    "youtubeUrl": "https://www.youtube.com/watch?v=8ZMvilruZaM",
+    "embedUrl": "https://www.youtube.com/embed/8ZMvilruZaM",
+    "thumbnailUrl": "https://i.ytimg.com/vi/8ZMvilruZaM/hqdefault.jpg"
   },
   {
     "g": "PERSONA",
@@ -442,7 +462,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de persona en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "j_YGDr6xqPg",
+    "youtubeUrl": "https://www.youtube.com/watch?v=j_YGDr6xqPg",
+    "embedUrl": "https://www.youtube.com/embed/j_YGDr6xqPg",
+    "thumbnailUrl": "https://i.ytimg.com/vi/j_YGDr6xqPg/hqdefault.jpg"
   },
   {
     "g": "GENTE",
@@ -456,7 +480,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de gente en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "C7W6_JLTO8c",
+    "youtubeUrl": "https://www.youtube.com/watch?v=C7W6_JLTO8c",
+    "embedUrl": "https://www.youtube.com/embed/C7W6_JLTO8c",
+    "thumbnailUrl": "https://i.ytimg.com/vi/C7W6_JLTO8c/hqdefault.jpg"
   },
   {
     "g": "FAMILIA",
@@ -470,7 +498,11 @@ var SIGNOS = [
     "op": "Cuerpo",
     "cnm": "",
     "def": "Familia.",
-    "video": ""
+    "video": "",
+    "youtubeId": "pas2wBsYo6M",
+    "youtubeUrl": "https://www.youtube.com/watch?v=pas2wBsYo6M",
+    "embedUrl": "https://www.youtube.com/embed/pas2wBsYo6M",
+    "thumbnailUrl": "https://i.ytimg.com/vi/pas2wBsYo6M/hqdefault.jpg"
   },
   {
     "g": "PADRE",
@@ -484,7 +516,11 @@ var SIGNOS = [
     "op": "Cuerpo",
     "cnm": "",
     "def": "Padre.",
-    "video": "familia/padre.mp4"
+    "video": "familia/padre.mp4",
+    "youtubeId": "gcpRGZTXb0g",
+    "youtubeUrl": "https://www.youtube.com/watch?v=gcpRGZTXb0g",
+    "embedUrl": "https://www.youtube.com/embed/gcpRGZTXb0g",
+    "thumbnailUrl": "https://i.ytimg.com/vi/gcpRGZTXb0g/hqdefault.jpg"
   },
   {
     "g": "MADRE",
@@ -498,7 +534,11 @@ var SIGNOS = [
     "op": "Cuerpo",
     "cnm": "Sonrisa",
     "def": "Madre.",
-    "video": "familia/madre.mp4"
+    "video": "familia/madre.mp4",
+    "youtubeId": "w_y12yO63SA",
+    "youtubeUrl": "https://www.youtube.com/watch?v=w_y12yO63SA",
+    "embedUrl": "https://www.youtube.com/embed/w_y12yO63SA",
+    "thumbnailUrl": "https://i.ytimg.com/vi/w_y12yO63SA/hqdefault.jpg"
   },
   {
     "g": "PAPÁ",
