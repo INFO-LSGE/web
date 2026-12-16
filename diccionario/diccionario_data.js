@@ -552,7 +552,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de papá en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "C8ojQyHxAYE",
+    "youtubeUrl": "https://www.youtube.com/watch?v=C8ojQyHxAYE",
+    "embedUrl": "https://www.youtube.com/embed/C8ojQyHxAYE",
+    "thumbnailUrl": "https://i.ytimg.com/vi/C8ojQyHxAYE/hqdefault.jpg"
   },
   {
     "g": "MAMÁ",
@@ -566,7 +570,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de mamá en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "luNchSvU7jg",
+    "youtubeUrl": "https://www.youtube.com/watch?v=luNchSvU7jg",
+    "embedUrl": "https://www.youtube.com/embed/luNchSvU7jg",
+    "thumbnailUrl": "https://i.ytimg.com/vi/luNchSvU7jg/hqdefault.jpg"
   },
   {
     "g": "HIJO",
@@ -580,7 +588,11 @@ var SIGNOS = [
     "op": "Cuerpo",
     "cnm": "",
     "def": "Hijo o hija.",
-    "video": ""
+    "video": "",
+    "youtubeId": "CXXlJ6iuGGA",
+    "youtubeUrl": "https://www.youtube.com/watch?v=CXXlJ6iuGGA",
+    "embedUrl": "https://www.youtube.com/embed/CXXlJ6iuGGA",
+    "thumbnailUrl": "https://i.ytimg.com/vi/CXXlJ6iuGGA/hqdefault.jpg"
   },
   {
     "g": "HIJA",
@@ -594,7 +606,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de hija en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "dapAbe1K9Tc",
+    "youtubeUrl": "https://www.youtube.com/watch?v=dapAbe1K9Tc",
+    "embedUrl": "https://www.youtube.com/embed/dapAbe1K9Tc",
+    "thumbnailUrl": "https://i.ytimg.com/vi/dapAbe1K9Tc/hqdefault.jpg"
   },
   {
     "g": "HERMANO",
@@ -608,7 +624,11 @@ var SIGNOS = [
     "op": "Cuerpo",
     "cnm": "",
     "def": "Hermano.",
-    "video": ""
+    "video": "",
+    "youtubeId": "CSBsQgr9eJ4",
+    "youtubeUrl": "https://www.youtube.com/watch?v=CSBsQgr9eJ4",
+    "embedUrl": "https://www.youtube.com/embed/CSBsQgr9eJ4",
+    "thumbnailUrl": "https://i.ytimg.com/vi/CSBsQgr9eJ4/hqdefault.jpg"
   },
   {
     "g": "HERMANA",
@@ -622,7 +642,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de hermana en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "a8lNZYCFRpE",
+    "youtubeUrl": "https://www.youtube.com/watch?v=a8lNZYCFRpE",
+    "embedUrl": "https://www.youtube.com/embed/a8lNZYCFRpE",
+    "thumbnailUrl": "https://i.ytimg.com/vi/a8lNZYCFRpE/hqdefault.jpg"
   },
   {
     "g": "ABUELO",
@@ -636,7 +660,11 @@ var SIGNOS = [
     "op": "Cuerpo",
     "cnm": "",
     "def": "Abuelo.",
-    "video": ""
+    "video": "",
+    "youtubeId": "SKgg_WkqPok",
+    "youtubeUrl": "https://www.youtube.com/watch?v=SKgg_WkqPok",
+    "embedUrl": "https://www.youtube.com/embed/SKgg_WkqPok",
+    "thumbnailUrl": "https://i.ytimg.com/vi/SKgg_WkqPok/hqdefault.jpg"
   },
   {
     "g": "ABUELA",
@@ -650,7 +678,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de abuela en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "3ORk6megp5Y",
+    "youtubeUrl": "https://www.youtube.com/watch?v=3ORk6megp5Y",
+    "embedUrl": "https://www.youtube.com/embed/3ORk6megp5Y",
+    "thumbnailUrl": "https://i.ytimg.com/vi/3ORk6megp5Y/hqdefault.jpg"
   },
   {
     "g": "NIETO",
@@ -664,7 +696,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de nieto en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "FypZe5jO_nk",
+    "youtubeUrl": "https://www.youtube.com/watch?v=FypZe5jO_nk",
+    "embedUrl": "https://www.youtube.com/embed/FypZe5jO_nk",
+    "thumbnailUrl": "https://i.ytimg.com/vi/FypZe5jO_nk/hqdefault.jpg"
   },
   {
     "g": "NIETA",
@@ -678,7 +714,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de nieta en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "c7dwi1yjpyw",
+    "youtubeUrl": "https://www.youtube.com/watch?v=c7dwi1yjpyw",
+    "embedUrl": "https://www.youtube.com/embed/c7dwi1yjpyw",
+    "thumbnailUrl": "https://i.ytimg.com/vi/c7dwi1yjpyw/hqdefault.jpg"
   },
   {
     "g": "TÍO",
