@@ -732,7 +732,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de tío en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "znpHhXm_TFA",
+    "youtubeUrl": "https://www.youtube.com/watch?v=znpHhXm_TFA",
+    "embedUrl": "https://www.youtube.com/embed/znpHhXm_TFA",
+    "thumbnailUrl": "https://i.ytimg.com/vi/znpHhXm_TFA/hqdefault.jpg"
   },
   {
     "g": "TÍA",
@@ -746,7 +750,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de tía en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "ELQAj6rkyBI",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ELQAj6rkyBI",
+    "embedUrl": "https://www.youtube.com/embed/ELQAj6rkyBI",
+    "thumbnailUrl": "https://i.ytimg.com/vi/ELQAj6rkyBI/hqdefault.jpg"
   },
   {
     "g": "PRIMO",
@@ -760,7 +768,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de primo en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "-3ygXxcc7ds",
+    "youtubeUrl": "https://www.youtube.com/watch?v=-3ygXxcc7ds",
+    "embedUrl": "https://www.youtube.com/embed/-3ygXxcc7ds",
+    "thumbnailUrl": "https://i.ytimg.com/vi/-3ygXxcc7ds/hqdefault.jpg"
   },
   {
     "g": "PRIMA",
@@ -774,7 +786,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de prima en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "dNZKtrNywZs",
+    "youtubeUrl": "https://www.youtube.com/watch?v=dNZKtrNywZs",
+    "embedUrl": "https://www.youtube.com/embed/dNZKtrNywZs",
+    "thumbnailUrl": "https://i.ytimg.com/vi/dNZKtrNywZs/hqdefault.jpg"
   },
   {
     "g": "SOBRINO",
@@ -788,7 +804,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de sobrino en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "Ud5w37_9fEo",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Ud5w37_9fEo",
+    "embedUrl": "https://www.youtube.com/embed/Ud5w37_9fEo",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Ud5w37_9fEo/hqdefault.jpg"
   },
   {
     "g": "SOBRINA",
@@ -802,7 +822,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de sobrina en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "Jh1ituhruz8",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Jh1ituhruz8",
+    "embedUrl": "https://www.youtube.com/embed/Jh1ituhruz8",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Jh1ituhruz8/hqdefault.jpg"
   },
   {
     "g": "ESPOSO",
@@ -816,7 +840,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de esposo en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "ccRczeNeuQY",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ccRczeNeuQY",
+    "embedUrl": "https://www.youtube.com/embed/ccRczeNeuQY",
+    "thumbnailUrl": "https://i.ytimg.com/vi/ccRczeNeuQY/hqdefault.jpg"
   },
   {
     "g": "ESPOSA",
@@ -830,7 +858,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de esposa en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "sQEZjmoUyc4",
+    "youtubeUrl": "https://www.youtube.com/watch?v=sQEZjmoUyc4",
+    "embedUrl": "https://www.youtube.com/embed/sQEZjmoUyc4",
+    "thumbnailUrl": "https://i.ytimg.com/vi/sQEZjmoUyc4/hqdefault.jpg"
   },
   {
     "g": "AMIGO",
@@ -844,7 +876,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de amigo en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "cB9tq_KR1JE",
+    "youtubeUrl": "https://www.youtube.com/watch?v=cB9tq_KR1JE",
+    "embedUrl": "https://www.youtube.com/embed/cB9tq_KR1JE",
+    "thumbnailUrl": "https://i.ytimg.com/vi/cB9tq_KR1JE/hqdefault.jpg"
   },
   {
     "g": "AMIGA",
@@ -858,7 +894,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de amiga en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "wVxzwn-_V4g",
+    "youtubeUrl": "https://www.youtube.com/watch?v=wVxzwn-_V4g",
+    "embedUrl": "https://www.youtube.com/embed/wVxzwn-_V4g",
+    "thumbnailUrl": "https://i.ytimg.com/vi/wVxzwn-_V4g/hqdefault.jpg"
   },
   {
     "g": "VECINO",
