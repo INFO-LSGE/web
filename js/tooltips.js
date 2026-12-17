@@ -537,6 +537,9 @@ var LsgeDict = (function() {
     if (!s) return;
     currentSign = s;
     lastFocused = document.activeElement;
+    if (window.LsgeAnalytics && typeof window.LsgeAnalytics.trackSign === 'function') {
+      window.LsgeAnalytics.trackSign(s);
+    }
     document.getElementById('modalGlosa').textContent = s.g;
     var modalCat = document.querySelector('.modal__cat');
     if (modalCat) modalCat.textContent = (CAT_LABELS[s.cat] || s.cat) + (s.id ? ' · ' + s.id : '');

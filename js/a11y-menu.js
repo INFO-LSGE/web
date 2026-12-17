@@ -416,6 +416,23 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  function loadAnalytics() {
+    if (window.LsgeAnalytics) return;
+    var cfgScript = document.createElement('script');
+    cfgScript.src = BASE + 'js/analytics-config.js';
+    cfgScript.onload = function () {
+      var anScript = document.createElement('script');
+      anScript.src = BASE + 'js/lsge-analytics.js';
+      document.head.appendChild(anScript);
+    };
+    document.head.appendChild(cfgScript);
+  }
+
+  function boot() {
+    init();
+    loadAnalytics();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
