@@ -912,7 +912,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de vecino en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "73w7xK1EC-Q",
+    "youtubeUrl": "https://www.youtube.com/watch?v=73w7xK1EC-Q",
+    "embedUrl": "https://www.youtube.com/embed/73w7xK1EC-Q",
+    "thumbnailUrl": "https://i.ytimg.com/vi/73w7xK1EC-Q/hqdefault.jpg"
   },
   {
     "g": "VECINA",
@@ -926,7 +930,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de vecina en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "qxFmVNMJDlc",
+    "youtubeUrl": "https://www.youtube.com/watch?v=qxFmVNMJDlc",
+    "embedUrl": "https://www.youtube.com/embed/qxFmVNMJDlc",
+    "thumbnailUrl": "https://i.ytimg.com/vi/qxFmVNMJDlc/hqdefault.jpg"
   },
   {
     "g": "JEFE",
@@ -940,7 +948,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de jefe en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "OL446RIC9aI",
+    "youtubeUrl": "https://www.youtube.com/watch?v=OL446RIC9aI",
+    "embedUrl": "https://www.youtube.com/embed/OL446RIC9aI",
+    "thumbnailUrl": "https://i.ytimg.com/vi/OL446RIC9aI/hqdefault.jpg"
   },
   {
     "g": "JEFA",
@@ -954,7 +966,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de jefa en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "nKSGU8TVFq0",
+    "youtubeUrl": "https://www.youtube.com/watch?v=nKSGU8TVFq0",
+    "embedUrl": "https://www.youtube.com/embed/nKSGU8TVFq0",
+    "thumbnailUrl": "https://i.ytimg.com/vi/nKSGU8TVFq0/hqdefault.jpg"
   },
   {
     "g": "COMPAÑERO",
@@ -968,7 +984,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de compañero en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "7YyzO2b7vYs",
+    "youtubeUrl": "https://www.youtube.com/watch?v=7YyzO2b7vYs",
+    "embedUrl": "https://www.youtube.com/embed/7YyzO2b7vYs",
+    "thumbnailUrl": "https://i.ytimg.com/vi/7YyzO2b7vYs/hqdefault.jpg"
   },
   {
     "g": "COMPAÑERA",
@@ -982,7 +1002,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de compañera en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "rFbPIQNwTkY",
+    "youtubeUrl": "https://www.youtube.com/watch?v=rFbPIQNwTkY",
+    "embedUrl": "https://www.youtube.com/embed/rFbPIQNwTkY",
+    "thumbnailUrl": "https://i.ytimg.com/vi/rFbPIQNwTkY/hqdefault.jpg"
   },
   {
     "g": "SEÑOR",
@@ -996,7 +1020,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de señor en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "NSWtVkVJB9U",
+    "youtubeUrl": "https://www.youtube.com/watch?v=NSWtVkVJB9U",
+    "embedUrl": "https://www.youtube.com/embed/NSWtVkVJB9U",
+    "thumbnailUrl": "https://i.ytimg.com/vi/NSWtVkVJB9U/hqdefault.jpg"
   },
   {
     "g": "SEÑORA",
@@ -1010,7 +1038,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de señora en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "CX3Wtdk2yE8",
+    "youtubeUrl": "https://www.youtube.com/watch?v=CX3Wtdk2yE8",
+    "embedUrl": "https://www.youtube.com/embed/CX3Wtdk2yE8",
+    "thumbnailUrl": "https://i.ytimg.com/vi/CX3Wtdk2yE8/hqdefault.jpg"
   },
   {
     "g": "JOVEN",
@@ -1024,7 +1056,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de joven en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "Yxn8Tb4GOwU",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Yxn8Tb4GOwU",
+    "embedUrl": "https://www.youtube.com/embed/Yxn8Tb4GOwU",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Yxn8Tb4GOwU/hqdefault.jpg"
   },
   {
     "g": "ANCIANO",
@@ -1038,7 +1074,11 @@ var SIGNOS = [
     "op": "",
     "cnm": "",
     "def": "Signo de anciano en LSGE (Personas y familia).",
-    "video": ""
+    "video": "",
+    "youtubeId": "qB8zFoXfxko",
+    "youtubeUrl": "https://www.youtube.com/watch?v=qB8zFoXfxko",
+    "embedUrl": "https://www.youtube.com/embed/qB8zFoXfxko",
+    "thumbnailUrl": "https://i.ytimg.com/vi/qB8zFoXfxko/hqdefault.jpg"
   },
   {
     "g": "CABEZA",
